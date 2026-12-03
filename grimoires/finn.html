@@ -1,0 +1,486 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="../images/characters/favicon.png.png">
+<title>The Book of the First Dawn | Echoes of the Last Vanguard</title>
+
+<style>
+*{box-sizing:border-box}
+
+:root{
+ --gold:#f5d477;
+ --blue:#e9b83f;
+ --dark:#080807;
+ --panel:#17150f;
+ --red:#b88632;
+}
+
+body{
+ margin:0;
+ background:#080807;
+ color:#eeeaf5;
+ font-family:Georgia,'Times New Roman',serif;
+}
+
+header{
+ padding:18px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #66532a;
+ background:#100e09;
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+
+.logo{
+ color:var(--gold);
+ letter-spacing:3px;
+ font-size:13px;
+ font-weight:bold;
+}
+
+header a{
+ color:#c9c5d8;
+ text-decoration:none;
+ font-size:12px;
+ letter-spacing:2px;
+ margin-left:20px;
+}
+
+header a:hover{color:var(--gold)}
+
+.cover{
+ min-height:690px;
+ padding:90px 20px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ position:relative;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at center,#806020 0%,#30230e 35%,#080807 75%);
+ border-bottom:5px solid var(--gold);
+}
+
+.cover:before{
+ content:"";
+ position:absolute;
+ width:500px;
+ height:500px;
+ border:1px solid #f5d47755;
+ border-radius:50%;
+ box-shadow:0 0 80px #f5d47733,inset 0 0 80px #f5d47722;
+}
+
+.cover:after{
+ content:"";
+ position:absolute;
+ width:350px;
+ height:350px;
+ border:1px solid #f5d47744;
+ transform:rotate(45deg);
+}
+
+.cover-content{
+ position:relative;
+ z-index:2;
+ max-width:800px;
+}
+
+.cover-symbol{
+ font-size:100px;
+ color:#fff0a8;
+ text-shadow:0 0 25px #ffe58a,0 0 75px #e9b83f;
+ margin-bottom:20px;
+}
+
+.cover-kicker{
+ color:var(--gold);
+ letter-spacing:7px;
+ font-size:12px;
+}
+
+.cover h1{
+ font-size:clamp(42px,8vw,82px);
+ line-height:1;
+ text-transform:uppercase;
+ letter-spacing:4px;
+ margin:22px 0;
+ text-shadow:4px 4px #17100c;
+}
+
+.cover h2{
+ color:#f0d99a;
+ font-size:22px;
+ font-weight:normal;
+ font-style:italic;
+}
+
+.cover-line{
+ width:120px;
+ height:2px;
+ background:var(--gold);
+ margin:30px auto;
+}
+
+.cover p{
+ color:#c4c2d1;
+ letter-spacing:3px;
+ font-size:12px;
+}
+
+.section{
+ max-width:1100px;
+ margin:auto;
+ padding:75px 22px;
+}
+
+.section-heading{
+ text-align:center;
+ margin-bottom:45px;
+}
+
+.section-heading small{
+ color:var(--gold);
+ letter-spacing:5px;
+}
+
+.section-heading h2{
+ font-size:35px;
+ letter-spacing:3px;
+ margin:12px 0;
+}
+
+.section-heading p{
+ color:#aaa9ba;
+ line-height:1.7;
+}
+
+.comic-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:20px;
+}
+
+.panel{
+ min-height:300px;
+ position:relative;
+ overflow:hidden;
+ border:5px solid #c9b47e;
+ background:#211c0f;
+ box-shadow:0 8px 25px #0009;
+}
+
+.panel-art{
+ min-height:300px;
+ display:flex;
+ flex-direction:column;
+ justify-content:flex-end;
+ padding:25px;
+ position:relative;
+ background:
+ radial-gradient(circle at 70% 30%,#e5c45b55,transparent 30%),
+ linear-gradient(145deg,#51401f,#211c0f 65%,#080807);
+}
+
+.panel-art:before{
+ content:"";
+ position:absolute;
+ inset:12px;
+ border:1px solid #f5d47744;
+ pointer-events:none;
+}
+
+.panel-number{
+ position:absolute;
+ top:22px;
+ left:24px;
+ color:var(--gold);
+ font-size:12px;
+ letter-spacing:3px;
+}
+
+.panel-art h3{
+ font-size:28px;
+ margin:0 0 10px;
+ text-transform:uppercase;
+ position:relative;
+ text-shadow:2px 2px #000;
+}
+
+.panel-art p{
+ position:relative;
+ color:#dddbea;
+ line-height:1.6;
+ max-width:450px;
+ margin:0;
+}
+
+.panel-wide{grid-column:span 2}
+
+.panel-wide .panel-art{
+ min-height:390px;
+ background:
+ radial-gradient(ellipse at 50% 40%,#f5d47755,transparent 40%),
+ linear-gradient(135deg,#493919,#1b180e 60%,#080807);
+}
+
+.spell-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:16px;
+}
+
+.spell{
+ padding:25px;
+ background:linear-gradient(145deg,#251f10,#100e0b);
+ border:1px solid #75602e;
+ position:relative;
+}
+
+.spell:before{
+ content:"";
+ position:absolute;
+ top:0;
+ left:0;
+ width:4px;
+ height:100%;
+ background:var(--blue);
+}
+
+.spell small{
+ color:var(--gold);
+ letter-spacing:3px;
+}
+
+.spell h3{
+ font-size:23px;
+ margin:12px 0;
+ color:#f0d99a;
+}
+
+.spell p{
+ color:#bcbacb;
+ line-height:1.7;
+}
+
+.cost{
+ padding:35px;
+ border:1px solid #a38a3e;
+ background:linear-gradient(135deg,#30250f,#11100d);
+ text-align:center;
+}
+
+.cost h3{
+ color:#f0d477;
+ letter-spacing:3px;
+}
+
+.cost p{
+ max-width:700px;
+ margin:15px auto;
+ line-height:1.8;
+ color:#d0c2cb;
+}
+
+.secret{
+ padding:40px;
+ background:#14120e;
+ border:1px dashed #a18a48;
+ text-align:center;
+}
+
+.secret h3{
+ color:#e3c77b;
+ letter-spacing:4px;
+}
+
+.secret p{
+ color:#b9b2c9;
+ line-height:1.8;
+}
+
+.quote{
+ font-size:24px;
+ font-style:italic;
+ color:#f0d99a;
+ line-height:1.6;
+}
+
+footer{
+ text-align:center;
+ padding:45px 20px;
+ border-top:1px solid #66532a;
+ color:#858397;
+ font-size:12px;
+ letter-spacing:2px;
+}
+
+footer a{
+ color:var(--gold);
+ text-decoration:none;
+}
+
+@media(max-width:700px){
+ header{flex-direction:column;gap:14px}
+ header a{margin:0 8px}
+ .cover{min-height:550px}
+ .comic-grid,.spell-grid{grid-template-columns:1fr}
+ .panel-wide{grid-column:span 1}
+ .section{padding:55px 16px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">ECHOES OF THE LAST VANGUARD</div>
+ <nav>
+  <a href="../grimoires.html">ARCHIVE</a>
+  <a href="../index.html">HOME</a>
+ </nav>
+</header>
+
+<section class="cover">
+ <div class="cover-content">
+  <div class="cover-symbol">☀</div>
+  <div class="cover-kicker">THE WRITTEN ARTS • GRIMOIRE NO. 007</div>
+  <h1>The Book of<br>the First Dawn</h1>
+  <div class="cover-line"></div>
+  <h2>The Grimoire of Radiant Magic</h2>
+  <p>BOUND TO ITS BEARER: FINN</p>
+ </div>
+</section>
+
+<section class="section">
+ <div class="section-heading">
+  <small>ISSUE ONE</small>
+  <h2>THE BOY WHO CHASED THE LIGHT</h2>
+  <p>Some people are born to command power. Others have to survive learning how.</p>
+ </div>
+
+ <div class="comic-grid">
+
+  <div class="panel">
+   <div class="panel-art">
+    <div class="panel-number">PANEL 01</div>
+    <h3>The New Recruit</h3>
+    <p>At eighteen, Finn joined the Vanguard with more enthusiasm than experience. His courage is unquestionable. His sense of timing is another matter entirely.</p>
+   </div>
+  </div>
+
+  <div class="panel">
+   <div class="panel-art">
+    <div class="panel-number">PANEL 02</div>
+    <h3>A Dangerous Discovery</h3>
+    <p>Finn discovered an ancient Grimoire hidden among the remains of an abandoned sanctuary. Its pages glowed when he touched them.</p>
+   </div>
+  </div>
+
+  <div class="panel panel-wide">
+   <div class="panel-art">
+    <div class="panel-number">PANEL 03 — THE AWAKENING</div>
+    <h3>The First Light</h3>
+    <p>When the first inscription answered him, a burst of radiant energy filled the sanctuary. Finn survived the uncontrolled awakening, though he nearly blinded himself in the process.</p>
+   </div>
+  </div>
+
+  <div class="panel">
+   <div class="panel-art">
+    <div class="panel-number">PANEL 04</div>
+    <h3>Learning Control</h3>
+    <p>Finn's power can illuminate darkness, shape radiant energy, and strike with concentrated light. But every spell demands precision he has yet to master.</p>
+   </div>
+  </div>
+
+  <div class="panel">
+   <div class="panel-art">
+    <div class="panel-number">PANEL 05</div>
+    <h3>Still Standing</h3>
+    <p>His mistakes frustrate his fellow recruits, but Finn refuses to give up. Beneath the jokes and clumsy mishaps is a determination that refuses to fade.</p>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<section class="section">
+ <div class="section-heading">
+  <small>THE WRITTEN ARTS</small>
+  <h2>THE FOUR KNOWN SPELLS</h2>
+  <p>Every spell must be inscribed. Every inscription demands concentration and a price.</p>
+ </div>
+
+ <div class="spell-grid">
+
+  <div class="spell">
+   <small>SPELL 01</small>
+   <h3>Flashpoint</h3>
+   <p>Releases a sudden burst of brilliant light, illuminating the surroundings and disorienting anything caught in its glow.</p>
+  </div>
+
+  <div class="spell">
+   <small>SPELL 02</small>
+   <h3>Radiant Edge</h3>
+   <p>Shapes concentrated light into a sharp blade of radiant energy that Finn can wield in close combat.</p>
+  </div>
+
+  <div class="spell">
+   <small>SPELL 03</small>
+   <h3>Daybreak</h3>
+   <p>Projects a wide wave of light that pushes back surrounding darkness and reveals hidden threats.</p>
+  </div>
+
+  <div class="spell">
+   <small>SPELL 04 — UNSTABLE</small>
+   <h3>Falling Star</h3>
+   <p>Channels radiant energy into a powerful descending strike. Finn has not yet learned to control its full force.</p>
+  </div>
+
+ </div>
+</section>
+
+<section class="section">
+ <div class="section-heading">
+  <small>THE CONSEQUENCE</small>
+  <h2>THE PRICE OF RADIANT MAGIC</h2>
+ </div>
+
+ <div class="cost">
+  <h3>EVEN LIGHT CAN BLIND</h3>
+  <p>Radiant Magic places enormous strain on Finn's eyes. The brighter and longer he channels his power, the more his vision begins to suffer.</p>
+  <p>Overuse can leave him temporarily blinded, disoriented, and unable to distinguish light from shadow. His greatest challenge is learning when not to cast.</p>
+ </div>
+</section>
+
+<section class="section">
+ <div class="section-heading">
+  <small>RESTRICTED ARCHIVE</small>
+  <h2>A LIGHT THAT REMEMBERS</h2>
+ </div>
+
+ <div class="secret">
+  <h3>CLASSIFIED INSCRIPTION</h3>
+  <p>There is something unusual about the final pages of Finn's Grimoire. The ink appears blank until he falls asleep.</p>
+  <p>When he wakes, new symbols sometimes appear. No one has yet explained who—or what—is writing them.</p>
+  <div class="quote">"The first dawn is not always the beginning."</div>
+  <p>— Unidentified inscription within the Grimoire</p>
+ </div>
+</section>
+
+<footer>
+ <p>THE BOOK OF THE FIRST DAWN</p>
+ <p>AN ARCHIVE OF THE WRITTEN ARTS</p>
+ <p><a href="../grimoires.html">RETURN TO THE GRIMOIRE ARCHIVE</a></p>
+ <p>ECHOES OF THE LAST VANGUARD</p>
+</footer>
+
+</body>
+</html>
