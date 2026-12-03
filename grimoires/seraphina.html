@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="../images/characters/favicon.png.png">
+<title>The Book of Unwritten Names | Echoes of the Last Vanguard</title>
+
+<style>
+*{box-sizing:border-box}
+
+:root{
+ --gold:#c5a4ed;
+ --blue:#9272d8;
+ --dark:#080711;
+ --panel:#171225;
+ --red:#6847a3;
+}
+
+body{
+ margin:0;
+ background:#080711;
+ color:#eeeaf5;
+ font-family:Georgia,'Times New Roman',serif;
+}
+
+header{
+ padding:18px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #40305d;
+ background:#100d1a;
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+
+.logo{
+ color:var(--gold);
+ letter-spacing:3px;
+ font-size:13px;
+ font-weight:bold;
+}
+
+header a{
+ color:#c9c5d8;
+ text-decoration:none;
+ font-size:12px;
+ letter-spacing:2px;
+ margin-left:20px;
+}
+
+header a:hover{color:var(--gold)}
+
+.cover{
+ min-height:690px;
+ padding:90px 20px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ position:relative;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at center,#38245f 0%,#19112d 38%,#080711 78%);
+ border-bottom:5px solid var(--gold);
+}
+
+.cover:before{
+ content:"";
+ position:absolute;
+ width:500px;
+ height:500px;
+ border:1px solid #9272d855;
+ border-radius:50%;
+ box-shadow:0 0 80px #9272d833,inset 0 0 80px #9272d822;
+}
+
+.cover:after{
+ content:"";
+ position:absolute;
+ width:350px;
+ height:350px;
+ border:1px solid #c5a4ed44;
+ transform:rotate(45deg);
+}
+
+.cover-content{
+ position:relative;
+ z-index:2;
+ max-width:800px;
+}
+
+.cover-symbol{
+ font-size:100px;
+ color:#d8c0ff;
+ text-shadow:0 0 25px #a77aff,0 0 75px #7546bd;
+ margin-bottom:20px;
+}
+
+.cover-kicker{
+ color:var(--gold);
+ letter-spacing:7px;
+ font-size:12px;
+}
+
+.cover h1{
+ font-size:clamp(42px,8vw,82px);
+ line-height:1;
+ text-transform:uppercase;
+ letter-spacing:4px;
+ margin:22px 0;
+ text-shadow:4px 4px #171020;
+}
+
+.cover h2{
+ color:#d5b9f5;
+ font-size:22px;
+ font-weight:normal;
+ font-style:italic;
+}
+
+.cover-line{
+ width:120px;
+ height:2px;
+ background:var(--gold);
+ margin:30px auto;
+}
+
+.cover p{
+ color:#c4c2d1;
+ letter-spacing:3px;
+ font-size:12px;
+}
+
+.section{
+ max-width:1100px;
+ margin:auto;
+ padding:75px 22px;
+}
+
+.section-heading{
+ text-align:center;
+ margin-bottom:45px;
+}
+
+.section-heading small{
+ color:var(--gold);
+ letter-spacing:5px;
+}
+
+.section-heading h2{
+ font-size:35px;
+ letter-spacing:3px;
+ margin:12px 0;
+}
+
+.section-heading p{
+ color:#aaa9ba;
+ line-height:1.7;
+}
+
+.comic-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:20px;
+}
+
+.panel{
+ min-height:300px;
+ position:relative;
+ overflow:hidden;
+ border:5px solid #a995c9;
+ background:#21172f;
+ box-shadow:0 8px 25px #0009;
+}
+
+.panel-art{
+ min-height:300px;
+ display:flex;
+ flex-direction:column;
+ justify-content:flex-end;
+ padding:25px;
+ position:relative;
+ background:
+ radial-gradient(circle at 70% 30%,#9272d855,transparent 30%),
+ linear-gradient(145deg,#392750,#21172f 65%,#080711);
+}
+
+.panel-art:before{
+ content:"";
+ position:absolute;
+ inset:12px;
+ border:1px solid #c5a4ed44;
+ pointer-events:none;
+}
+
+.panel-number{
+ position:absolute;
+ top:22px;
+ left:24px;
+ color:var(--gold);
+ font-size:12px;
+ letter-spacing:3px;
+}
+
+.panel-art h3{
+ font-size:28px;
+ margin:0 0 10px;
+ text-transform:uppercase;
+ position:relative;
+ text-shadow:2px 2px #000;
+}
+
+.panel-art p{
+ position:relative;
+ color:#dddbea;
+ line-height:1.6;
+ max-width:450px;
+ margin:0;
+}
+
+.panel-wide{
+ grid-column:span 2;
+}
+
+.panel-wide .panel-art{
+ min-height:390px;
+ background:
+ radial-gradient(ellipse at 50% 40%,#9272d855,transparent 40%),
+ linear-gradient(135deg,#392750,#1b1429 60%,#080711);
+}
+
+.spell-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:16px;
+}
+
+.spell{
+ padding:25px;
+ background:linear-gradient(145deg,#251a38,#100d19);
+ border:1px solid #604582;
+ position:relative;
+}
+
+.spell:before{
+ content:"";
+ position:absolute;
+ top:0;
+ left:0;
+ width:4px;
+ height:100%;
+ background:var(--blue);
+}
+
+.spell small{
+ color:var(--gold);
+ letter-spacing:3px;
+}
+
+.spell h3{
+ font-size:23px;
+ margin:12px 0;
+ color:#d5b9f5;
+}
+
+.spell p{
+ color:#bcbacb;
+ line-height:1.7;
+}
+
+.cost{
+ padding:35px;
+ border:1px solid #6847a3;
+ background:linear-gradient(135deg,#26163d,#11101b);
+ text-align:center;
+}
+
+.cost h3{
+ color:#d5b9f5;
+ letter-spacing:3px;
+}
+
+.cost p{
+ max-width:700px;
+ margin:15px auto;
+ line-height:1.8;
+ color:#d0c2db;
+}
+
+.secret{
+ padding:40px;
+ background:#14101e;
+ border:1px dashed #9272d8;
+ text-align:center;
+}
+
+.secret h3{
+ color:#d5b9f5;
+ letter-spacing:4px;
+}
+
+.secret p{
+ color:#b9b2c9;
+ line-height:1.8;
+}
+
+.quote{
+ font-size:24px;
+ font-style:italic;
+ color:#d5b9f5;
+ line-height:1.6;
+}
+
+footer{
+ text-align:center;
+ padding:45px 20px;
+ border-top:1px solid #40305d;
+ color:#858397;
+ font-size:12px;
+ letter-spacing:2px;
+}
+
+footer a{
+ color:var(--gold);
+ text-decoration:none;
+}
+
+@media(max-width:700px){
+ header{flex-direction:column;gap:14px}
+ header a{margin:0 8px}
+ .cover{min-height:550px}
+ .comic-grid,.spell-grid{grid-template-columns:1fr}
+ .panel-wide{grid-column:span 1}
+ .section{padding:55px 16px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">ECHOES OF THE LAST VANGUARD</div>
+ <nav>
+  <a href="../grimoires.html">ARCHIVE</a>
+  <a href="../index.html">HOME</a>
+ </nav>
+</header>
+
+<section class="cover">
+ <div class="cover-content">
+  <div class="cover-symbol">✧</div>
+  <div class="cover-kicker">THE WRITTEN ARTS • GRIMOIRE NO. 008</div>
+  <h1>The Book of<br>Unwritten Names</h1>
+  <div class="cover-line"></div>
+  <h2>The Grimoire of Hallucinogenic Magic</h2>
+  <p>BOUND TO ITS BEARER: SERAPHINA</p>
+ </div>
+</section>
+
+<section class="section">
+ <div class="section-heading">
+  <small>ISSUE ONE</small>
+  <h2>THE WORLD BEHIND THE EYES</h2>
+  <p>Reality is only what the mind believes it sees. And the mind can be deceived.</p>
+ </div>
+
+ <div class="comic-grid">
+
+  <div class="panel">
+   <div class="panel-art">
+    <div class="panel-number">PANEL 01</div>
+    <h3>The Researcher</h3>
+    <p>Seraphina devoted herself to uncovering the secrets hidden within the Written Arts. She studied what others feared to read, searching for answers buried between ancient pages.</p>
+   </div>
+  </div>
+
+  <div class="panel">
+   <div class="panel-art">
+    <div class="panel-number">PANEL 02</div>
+    <h3>The Unwritten</h3>
+    <p>During her research, Seraphina encountered references to a Grimoire that appeared in no official archive. Its name was recorded, but its author and origins were nowhere to be found.</p>
+   </div>
+  </div>
+
+  <div class="panel panel-wide">
+   <div class="panel-art">
+    <div class="panel-number">PANEL 03 — THE DISCOVERY</div>
+    <h3>A Name Without a Voice</h3>
+    <p>She eventually discovered the Book of Unwritten Names. Its pages seemed empty at first. But when she looked again, words appeared that she could not remember reading.</p>
+   </div>
+  </div>
+
+  <div class="panel">
+   <div class="panel-art">
+    <div class="panel-number">PANEL 04</div>
+    <h3>False Realities</h3>
+    <p>Seraphina learned to manipulate the senses, creating visions and sounds so convincing that even trained warriors struggled to distinguish illusion from reality.</p>
+   </div>
+  </div>
+
+  <div class="panel">
+   <div class="panel-art">
+    <div class="panel-number">PANEL 05</div>
+    <h3>What Is Real?</h3>
+    <p>Her research continues. But the more she uses the Grimoire, the harder it becomes to trust what her own eyes and ears tell her.</p>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<section class="section">
+ <div class="section-heading">
+  <small>THE WRITTEN ARTS</small>
+  <h2>THE FOUR KNOWN SPELLS</h2>
+  <p>Hallucinogenic Magic does not change the world. It changes the way the world is experienced.</p>
+ </div>
+
+ <div class="spell-grid">
+
+  <div class="spell">
+   <small>SPELL 01</small>
+   <h3>Mirage Veil</h3>
+   <p>Creates convincing visual distortions around Seraphina or her allies, making their true positions difficult to identify.</p>
+  </div>
+
+  <div class="spell">
+   <small>SPELL 02</small>
+   <h3>Phantom Echo</h3>
+   <p>Produces false sounds, voices, and footsteps. Enemies may hear threats approaching from places where nothing exists.</p>
+  </div>
+
+  <div class="spell">
+   <small>SPELL 03</small>
+   <h3>Memory Theatre</h3>
+   <p>Forces a target to experience a vivid hallucination drawn from fragments of their own memories and fears.</p>
+  </div>
+
+  <div class="spell">
+   <small>SPELL 04 — RESTRICTED</small>
+   <h3>Nameless Dream</h3>
+   <p>Traps a target inside an overwhelming false reality. Its full inscription remains incomplete, and its limits are unknown.</p>
+  </div>
+
+ </div>
+</section>
+
+<section class="section">
+ <div class="section-heading">
+  <small>THE CONSEQUENCE</small>
+  <h2>THE PRICE OF HALLUCINOGENIC MAGIC</h2>
+ </div>
+
+ <div class="cost">
+  <h3>WHEN THE ILLUSION FOLLOWS YOU HOME</h3>
+  <p>Every major illusion places a strain on Seraphina's perception. The more she manipulates the senses of others, the more vulnerable her own senses become.</p>
+  <p>After prolonged use, she may see shapes that are not there, hear voices that never spoke, or struggle to distinguish real memories from illusions. Eventually, even she may stop knowing which world she is standing in.</p>
+ </div>
+</section>
+
+<section class="section">
+ <div class="section-heading">
+  <small>RESTRICTED ARCHIVE</small>
+  <h2>THE NAMES THAT NEVER EXISTED</h2>
+ </div>
+
+ <div class="secret">
+  <h3>CLASSIFIED INSCRIPTION</h3>
+  <p>Several pages within the Grimoire contain names that cannot be found in any historical record. Some disappear when read aloud. Others seem to change whenever the book is opened.</p>
+  <p>One inscription appears repeatedly, written in a hand that does not belong to Seraphina.</p>
+  <div class="quote">"If you can see the name, it has already seen you."</div>
+  <p>— Unidentified inscription within the Grimoire</p>
+ </div>
+</section>
+
+<footer>
+ <p>THE BOOK OF UNWRITTEN NAMES</p>
+ <p>AN ARCHIVE OF THE WRITTEN ARTS</p>
+ <p><a href="../grimoires.html">RETURN TO THE GRIMOIRE ARCHIVE</a></p>
+ <p>ECHOES OF THE LAST VANGUARD</p>
+</footer>
+
+</body>
+</html>
