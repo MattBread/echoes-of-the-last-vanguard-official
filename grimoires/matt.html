@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,7 +8,6 @@
 
 <style>
 *{box-sizing:border-box}
-
 :root{
  --gold:#d8bd82;
  --blue:#829bdc;
@@ -17,14 +15,12 @@
  --panel:#111526;
  --red:#8e344e;
 }
-
 body{
  margin:0;
  background:#080912;
  color:#eeeaf5;
  font-family:Georgia,'Times New Roman',serif;
 }
-
 header{
  padding:18px 6%;
  display:flex;
@@ -36,14 +32,12 @@ header{
  top:0;
  z-index:10;
 }
-
 .logo{
  color:var(--gold);
  letter-spacing:3px;
  font-size:13px;
  font-weight:bold;
 }
-
 header a{
  color:#c9c5d8;
  text-decoration:none;
@@ -51,9 +45,7 @@ header a{
  letter-spacing:2px;
  margin-left:20px;
 }
-
 header a:hover{color:var(--gold)}
-
 .cover{
  min-height:690px;
  padding:90px 20px;
@@ -68,7 +60,6 @@ header a:hover{color:var(--gold)}
  url("../images/Add Matt Grimoire cover art.png") center 25%/cover no-repeat;
  border-bottom:5px solid var(--gold);
 }
-
 .cover:before{
  content:"";
  position:absolute;
@@ -78,7 +69,6 @@ header a:hover{color:var(--gold)}
  border-radius:50%;
  box-shadow:0 0 80px #6e83dc33,inset 0 0 80px #6e83dc22;
 }
-
 .cover:after{
  content:"";
  position:absolute;
@@ -87,26 +77,22 @@ header a:hover{color:var(--gold)}
  border:1px solid #d8bd8244;
  transform:rotate(45deg);
 }
-
 .cover-content{
  position:relative;
  z-index:2;
  max-width:800px;
 }
-
 .cover-symbol{
  font-size:100px;
  color:#b3c3ff;
  text-shadow:0 0 25px #8daaff,0 0 75px #637bdc;
  margin-bottom:20px;
 }
-
 .cover-kicker{
  color:var(--gold);
  letter-spacing:7px;
  font-size:12px;
 }
-
 .cover h1{
  font-size:clamp(42px,8vw,82px);
  line-height:1;
@@ -115,138 +101,122 @@ header a:hover{color:var(--gold)}
  margin:22px 0;
  text-shadow:4px 4px #17172b;
 }
-
 .cover h2{
  color:#b9c8f4;
  font-size:22px;
  font-weight:normal;
  font-style:italic;
 }
-
 .cover-line{
  width:120px;
  height:2px;
  background:var(--gold);
  margin:30px auto;
 }
-
 .cover p{
  color:#c4c2d1;
  letter-spacing:3px;
  font-size:12px;
 }
-
-.section{
- max-width:1100px;
- margin:auto;
- padding:75px 22px;
-}
-
-.section-heading{
- text-align:center;
- margin-bottom:45px;
-}
-
-.section-heading small{
- color:var(--gold);
- letter-spacing:5px;
-}
-
-.section-heading h2{
- font-size:35px;
- letter-spacing:3px;
- margin:12px 0;
-}
-
-.section-heading p{
- color:#aaa9ba;
- line-height:1.7;
-}
-
-.comic-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:20px;
-}
-
-.panel{
- min-height:300px;
+.book{
+ max-width:940px;
+ margin:70px auto;
+ padding:clamp(28px,6vw,72px);
+ background:linear-gradient(145deg,#151a2b,#0d1120 70%,#0a0d18);
+ border:1px solid #45435d;
+ box-shadow:0 18px 55px #0008,inset 0 0 50px #8798dc0a;
  position:relative;
- overflow:hidden;
- border:5px solid #d2c7a9;
- background:#151b30;
- box-shadow:0 8px 25px #0009;
 }
-
-.panel-art{
- min-height:300px;
- display:flex;
- flex-direction:column;
- justify-content:flex-end;
- padding:25px;
- position:relative;
- background:
- radial-gradient(circle at 70% 30%,#6676b655,transparent 30%),
- linear-gradient(145deg,#293452,#101322 65%,#080912);
-}
-
-.panel-art:before{
+.book:before{
  content:"";
  position:absolute;
- inset:12px;
- border:1px solid #d8bd8244;
+ inset:14px;
+ border:1px solid #d8bd822b;
  pointer-events:none;
 }
-
-.panel-number{
- position:absolute;
- top:22px;
- left:24px;
+.book-intro,.chapter,.lore-section{
+ position:relative;
+ z-index:1;
+}
+.book-intro{
+ text-align:center;
+ padding-bottom:38px;
+ border-bottom:1px solid #6e668055;
+ margin-bottom:42px;
+}
+.book-intro small,.chapter-kicker,.lore-kicker{
  color:var(--gold);
- font-size:12px;
+ letter-spacing:4px;
+ font-size:11px;
+}
+.book-intro h2{
+ font-size:clamp(28px,5vw,42px);
  letter-spacing:3px;
+ margin:14px 0;
 }
-
-.panel-art h3{
- font-size:28px;
- margin:0 0 10px;
- text-transform:uppercase;
- position:relative;
- text-shadow:2px 2px #000;
+.book-intro p{
+ color:#aaa9ba;
+ line-height:1.8;
+ max-width:680px;
+ margin:0 auto;
 }
-
-.panel-art p{
- position:relative;
- color:#dddbea;
- line-height:1.6;
- max-width:450px;
- margin:0;
+.chapter{
+ margin:0 0 58px;
+ padding:0 0 48px;
+ border-bottom:1px solid #55516b66;
 }
-
-.panel-wide{
- grid-column:span 2;
+.chapter:last-of-type{border-bottom:0}
+.chapter h2{
+ color:#c7d1f7;
+ font-size:clamp(24px,4vw,32px);
+ letter-spacing:2px;
+ margin:12px 0 24px;
 }
-
-.panel-wide .panel-art{
- min-height:390px;
- background:
- radial-gradient(ellipse at 50% 40%,#7888d655,transparent 40%),
- linear-gradient(135deg,#20294a,#101322 60%,#080912);
+.chapter p,.lore-section p{
+ color:#d0cede;
+ font-size:17px;
+ line-height:1.95;
+ margin:0 0 18px;
 }
-
+.chapter blockquote{
+ margin:28px auto;
+ padding:18px 24px;
+ max-width:700px;
+ border-left:3px solid var(--gold);
+ background:#090d19;
+ color:#d7d9f2;
+ font-size:20px;
+ font-style:italic;
+ line-height:1.7;
+}
+.lore-section{
+ margin-top:65px;
+ padding-top:45px;
+ border-top:2px solid #d8bd8255;
+}
+.lore-section h2{
+ text-align:center;
+ font-size:clamp(25px,4vw,34px);
+ letter-spacing:3px;
+ margin:12px 0 18px;
+}
+.lore-intro{
+ text-align:center;
+ max-width:720px;
+ margin:0 auto 35px!important;
+ color:#aaa9ba!important;
+}
 .spell-grid{
  display:grid;
  grid-template-columns:repeat(2,minmax(0,1fr));
  gap:16px;
 }
-
 .spell{
  padding:25px;
  background:linear-gradient(145deg,#171d33,#0c101d);
  border:1px solid #4b5070;
  position:relative;
 }
-
 .spell:before{
  content:"";
  position:absolute;
@@ -256,66 +226,57 @@ header a:hover{color:var(--gold)}
  height:100%;
  background:var(--blue);
 }
-
 .spell small{
  color:var(--gold);
  letter-spacing:3px;
 }
-
 .spell h3{
  font-size:23px;
  margin:12px 0;
  color:#c5d0ff;
 }
-
 .spell p{
  color:#bcbacb;
  line-height:1.7;
+ font-size:15px;
+ margin:0;
 }
-
 .cost{
  padding:35px;
  border:1px solid #86475d;
  background:linear-gradient(135deg,#281522,#11101c);
  text-align:center;
 }
-
 .cost h3{
  color:#e7a2b7;
  letter-spacing:3px;
 }
-
 .cost p{
  max-width:700px;
  margin:15px auto;
  line-height:1.8;
  color:#d0c2cb;
 }
-
 .secret{
- padding:40px;
+ padding:35px;
  background:#11101a;
  border:1px dashed #76658e;
  text-align:center;
 }
-
 .secret h3{
  color:#c5a5e9;
  letter-spacing:4px;
 }
-
 .secret p{
  color:#b9b2c9;
  line-height:1.8;
 }
-
 .quote{
  font-size:24px;
  font-style:italic;
  color:#c4c9ef;
  line-height:1.6;
 }
-
 footer{
  text-align:center;
  padding:45px 20px;
@@ -324,25 +285,21 @@ footer{
  font-size:12px;
  letter-spacing:2px;
 }
-
 footer a{
  color:var(--gold);
  text-decoration:none;
 }
-
 @media(max-width:700px){
  header{flex-direction:column;gap:14px}
  header a{margin:0 8px}
  .cover{min-height:550px}
- .comic-grid,.spell-grid{grid-template-columns:1fr}
- .panel-wide{grid-column:span 1}
- .section{padding:55px 16px}
+ .book{margin:35px 12px;padding:30px 24px}
+ .spell-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
 
 <body>
-
 <header>
  <div class="logo">ECHOES OF THE LAST VANGUARD</div>
  <nav>
@@ -362,137 +319,179 @@ footer a{
  </div>
 </section>
 
-<section class="section">
- <div class="section-heading">
-  <small>ISSUE ONE</small>
-  <h2>THE VOICE IN THE DARK</h2>
-  <p>Every story begins somewhere. This one begins with a voice that should not exist.</p>
+<main class="book">
+ <div class="book-intro">
+  <small>ARCHIVE 001 — THE ECHO BEARER</small>
+  <h2>MATT</h2>
+  <p>Matt is a compassionate, observant and quietly humorous young man who joins the Vanguard searching for answers about his missing younger sister, Mara.</p>
+  <p>Ten years earlier, Mara disappeared at the age of fourteen during an evacuation of their residential district following a series of mysterious disappearances. Matt was fifteen at the time. No body was ever recovered.</p>
+  <p>The Vanguard dismissed the incident as an unfortunate consequence of the Collapse. Matt never believed them.</p>
+  <blockquote>“Matt... you took too long.”</blockquote>
  </div>
 
- <div class="comic-grid">
-  <div class="panel panel-wide">
- <img src="../images/matt-grimoire.png.png"
-      alt="Matt holding The Book of Forgotten Voices"
-      style="width:100%;display:block;border:5px solid #d2c7a9;">
-</div>
+ <section class="chapter">
+  <div class="chapter-kicker">CHAPTER I</div>
+  <h2>THE YEARS BEFORE THE SILENCE</h2>
+  <p>Matt's childhood was once a happy one.</p>
+  <p>He grew up in a quiet Japanese countryside town with his parents and younger sister, Mara. One year separated them, but the difference rarely mattered. The two were practically inseparable.</p>
+  <p>Matt was playful, mischievous, and endlessly curious. He loved exploring the countryside, getting into trouble, and finding new adventures. Mara was just as adventurous, although she was often more sensible. She enjoyed challenging her older brother just as much as she enjoyed joining his adventures.</p>
+  <p>They attended the same school and shared a small circle of friends. For a long time, their world was ordinary.</p>
+  <p>Then, somewhere between the ages of six and nine, Matt began hearing voices.</p>
+  <p>They sounded like people speaking directly to him. Sometimes they called his name. Sometimes they spoke words he couldn't understand. But whenever he turned to look, nobody was there.</p>
+  <p>At first, he kept the experiences to himself. He tried to ignore them, searched for their source, and occasionally ran to find comfort when they frightened him.</p>
+  <p>Eventually, he confided in Mara.</p>
+  <p>She believed him, even though she couldn't understand what he was describing.</p>
+  <p>What Matt didn't know was that Mara had a secret of her own.</p>
+  <p>She had been seeing things that nobody else could see.</p>
+ </section>
 
-  <div class="panel">
-   <div class="panel-art">
-    <div class="panel-number">PANEL 01</div>
-    <h3>Ten Years After</h3>
-    <p>The world has fallen silent. Settlements survive behind walls, and the Vanguard searches the ruins for answers.</p>
-   </div>
-  </div>
+ <section class="chapter">
+  <div class="chapter-kicker">CHAPTER II</div>
+  <h2>WHAT ONE COULD HEAR, THE OTHER COULD SEE</h2>
+  <p>When Matt was thirteen and Mara was twelve, she finally revealed her secret.</p>
+  <p>She took him to a place where she had repeatedly seen strange creatures and unfamiliar figures.</p>
+  <p>Matt couldn't see them.</p>
+  <p>But he could hear them.</p>
+  <p>Standing beside his sister, Matt heard frightening voices speaking directly to him while Mara watched the creatures moving before her eyes.</p>
+  <p>Neither understood what was happening.</p>
+  <p>They began investigating together, revisiting places where Mara had seen the figures and listening for the voices Matt could hear.</p>
+  <p>The encounters weren't constant, but those two years were never entirely peaceful.</p>
+  <p>They compared their experiences, searching for an explanation neither could find.</p>
+  <p>They never realized that their abilities were connected.</p>
+  <p>Matt could hear what Mara could see.</p>
+  <p>And Mara could see what Matt could hear.</p>
+  <p>That truth would remain hidden until much later.</p>
+ </section>
 
- <div class="panel panel-wide">
- <img src="../images/matt-nova-campfire.png.png"
-      alt="Matt and Nova sitting together beside a campfire in the ruins"
-      style="width:100%;display:block;border:5px solid #d2c7a9;">
-</div>
+ <section class="chapter">
+  <div class="chapter-kicker">CHAPTER III</div>
+  <h2>THE SIX MONTHS BEFORE THE COLLAPSE</h2>
+  <p>When Matt was fifteen and Mara was fourteen, people began disappearing.</p>
+  <p>At first, there were only a few incidents.</p>
+  <p>Then the disappearances reached their own circle of friends.</p>
+  <p>Over six months, their friends vanished one by one.</p>
+  <p>The siblings were left with more questions than answers. The strange experiences they had investigated together now seemed connected to something much larger.</p>
+  <p>Then the Collapse began.</p>
+ </section>
 
-  <div class="panel panel-wide">
-   <div class="panel-art">
-    <div class="panel-number">PANEL 03 — THE FIRST WHISPER</div>
-    <h3>"Matt... Can You Hear Me?"</h3>
-    <p>A familiar voice escapes from the pages. A voice belonging to someone he has spent years trying to find. His missing sister, Mara.</p>
-   </div>
-  </div>
+ <section class="chapter">
+  <div class="chapter-kicker">CHAPTER IV</div>
+  <h2>THE DAY MARA DISAPPEARED</h2>
+  <p>Matt and Mara were home with their parents when the evacuation orders came.</p>
+  <p>Their residential district was being evacuated following the growing number of mysterious disappearances.</p>
+  <p>The family left together, entering the confusion of crowded streets and frightened residents.</p>
+  <p>During the evacuation, Matt spotted Mara.</p>
+  <p>He called to her.</p>
+  <blockquote>“Mara, stay close to me. Don't let go.”</blockquote>
+  <p>For a moment, they were together.</p>
+  <p>Then the crowd surged.</p>
+  <p>Matt lost sight of his sister.</p>
+  <p>When he looked again, Mara had vanished.</p>
+  <p>He searched desperately, calling her name and moving through the evacuation area, refusing to accept that she was gone.</p>
+  <p>His parents tried to help, but eventually evacuation personnel forced the family to leave.</p>
+  <p>Mara was never found.</p>
+  <p>No body was ever recovered.</p>
+ </section>
 
-  <div class="panel">
-   <div class="panel-art">
-    <div class="panel-number">PANEL 04</div>
-    <h3>The Written Arts</h3>
-    <p>Symbols appear across the pages. Matt realizes the book is not simply recording magic. It is teaching him how to write it.</p>
-   </div>
-  </div>
+ <section class="chapter">
+  <div class="chapter-kicker">CHAPTER V</div>
+  <h2>TEN YEARS OF SEARCHING</h2>
+  <p>Matt never accepted his sister's disappearance.</p>
+  <p>His parents survived the Collapse, but the trauma changed the family. They feared Mara had not survived the evacuation. As the years passed, the emotional distance between them and Matt grew.</p>
+  <p>Matt understood their fear, but he couldn't accept their conclusion.</p>
+  <p>He searched alone.</p>
+  <p>He investigated unexplained disappearances, followed rumors, examined public records, and pursued every possible lead.</p>
+  <p>Again and again, he encountered information he couldn't access.</p>
+  <p>The answers he needed were hidden behind restricted records and military authority.</p>
+  <p>During these years, Matt gradually changed.</p>
+  <p>The playful, mischievous boy who once explored the countryside with his sister became increasingly reserved. His adventurous spirit never completely disappeared, but years of uncertainty and searching slowly changed the way he approached the world.</p>
+  <p>He completed high school and graduated, continuing to search for Mara as he grew older.</p>
+  <p>By the time he reached twenty-five, Matt understood that searching as an ordinary citizen would never be enough.</p>
+  <p>He needed access to information that had always been beyond his reach.</p>
+  <p>So he joined the Vanguard.</p>
+  <p>Not because he had forgotten his sister.</p>
+  <p>Because he hadn't.</p>
+ </section>
 
-  <div class="panel">
-   <div class="panel-art">
-    <div class="panel-number">PANEL 05</div>
-    <h3>The Price</h3>
-    <p>Each spell leaves something behind. The more Matt listens to the voices, the less certain he becomes of his own memories.</p>
-   </div>
-  </div>
+ <section class="chapter">
+  <div class="chapter-kicker">CHAPTER VI</div>
+  <h2>THE AWAKENING</h2>
+  <p>At twenty-five, Matt entered the Vanguard carrying ten years of unanswered questions.</p>
+  <p>He was no longer the carefree boy who explored the countryside with his younger sister. He had become reserved, observant, compassionate, and quietly humorous.</p>
+  <p>He rarely spoke about his past.</p>
+  <p>But he had never stopped looking for Mara.</p>
+  <p>His first deployment would take him somewhere he never expected to find answers.</p>
+  <p>The voice that came through the military radio was unmistakable.</p>
+  <p>It belonged to Mara.</p>
+  <p>And then came the awakening.</p>
+  <p>Matt opened his eyes in an unfamiliar place.</p>
+  <p>The world around him was silent, abandoned, and unfamiliar.</p>
+  <p>But something about it felt connected to everything he had spent ten years searching for.</p>
+  <p>For the first time in years, Matt had reason to believe that his sister might still be out there.</p>
+  <p>And his search was only beginning.</p>
+ </section>
 
- </div>
-</section>
-
-<section class="section">
- <div class="section-heading">
-  <small>THE WRITTEN ARTS</small>
+ <section class="lore-section">
+  <div class="lore-kicker">THE WRITTEN ARTS</div>
   <h2>THE FIVE KNOWN SPELLS</h2>
-  <p>Every spell must be inscribed. Every inscription demands concentration and a price.</p>
- </div>
-
- <div class="spell-grid">
-
-  <div class="spell">
-   <small>SPELL 01</small>
-   <h3>Echo Sight</h3>
-   <p>Allows Matt to perceive lingering traces of past events, revealing fragments of what happened in a location.</p>
+  <p class="lore-intro">Every spell must be inscribed. Every inscription demands concentration and a price.</p>
+  <div class="spell-grid">
+   <div class="spell">
+    <small>SPELL 01</small>
+    <h3>Echo Sight</h3>
+    <p>Allows Matt to perceive lingering traces of past events, revealing fragments of what happened in a location.</p>
+   </div>
+   <div class="spell">
+    <small>SPELL 02</small>
+    <h3>Phantom Strike</h3>
+    <p>Creates an echo of a previous movement, allowing a spectral attack to follow Matt's physical strike.</p>
+   </div>
+   <div class="spell">
+    <small>SPELL 03</small>
+    <h3>Memory Trace</h3>
+    <p>Lets Matt follow residual memories connected to a person, object, or place.</p>
+   </div>
+   <div class="spell">
+    <small>SPELL 04</small>
+    <h3>Silent Corridor</h3>
+    <p>Suppresses sound within a limited area, concealing movement and creating an unnerving silence.</p>
+   </div>
+   <div class="spell" style="grid-column:span 2">
+    <small>SPELL 05 — UNKNOWN LIMITS</small>
+    <h3>Requiem</h3>
+    <p>A powerful Echo technique whose true capabilities remain unknown. Even the Grimoire seems reluctant to reveal its complete inscription.</p>
+   </div>
   </div>
+ </section>
 
-  <div class="spell">
-   <small>SPELL 02</small>
-   <h3>Phantom Strike</h3>
-   <p>Creates an echo of a previous movement, allowing a spectral attack to follow Matt's physical strike.</p>
-  </div>
-
-  <div class="spell">
-   <small>SPELL 03</small>
-   <h3>Memory Trace</h3>
-   <p>Lets Matt follow residual memories connected to a person, object, or place.</p>
-  </div>
-
-  <div class="spell">
-   <small>SPELL 04</small>
-   <h3>Silent Corridor</h3>
-   <p>Suppresses sound within a limited area, concealing movement and creating an unnerving silence.</p>
-  </div>
-
-  <div class="spell" style="grid-column:span 2">
-   <small>SPELL 05 — UNKNOWN LIMITS</small>
-   <h3>Requiem</h3>
-   <p>A powerful Echo technique whose true capabilities remain unknown. Even the Grimoire seems reluctant to reveal its complete inscription.</p>
-  </div>
-
- </div>
-</section>
-
-<section class="section">
- <div class="section-heading">
-  <small>THE CONSEQUENCE</small>
+ <section class="lore-section">
+  <div class="lore-kicker">THE CONSEQUENCE</div>
   <h2>THE PRICE OF ECHO MAGIC</h2>
- </div>
+  <div class="cost">
+   <h3>MEMORIES CANNOT BE TRUSTED</h3>
+   <p>Repeated use of Echo Magic slowly erodes Matt's confidence in his own memories. Faces become uncertain. Conversations change. Events he remembers clearly may never have happened.</p>
+   <p>The most terrifying possibility is that the voices in his Grimoire may know memories that Matt himself has forgotten.</p>
+  </div>
+ </section>
 
- <div class="cost">
-  <h3>MEMORIES CANNOT BE TRUSTED</h3>
-  <p>Repeated use of Echo Magic slowly erodes Matt's confidence in his own memories. Faces become uncertain. Conversations change. Events he remembers clearly may never have happened.</p>
-  <p>The most terrifying possibility is that the voices in his Grimoire may know memories that Matt himself has forgotten.</p>
- </div>
-</section>
-
-<section class="section">
- <div class="section-heading">
-  <small>RESTRICTED ARCHIVE</small>
+ <section class="lore-section">
+  <div class="lore-kicker">RESTRICTED ARCHIVE</div>
   <h2>THE PAGES THAT SHOULD NOT EXIST</h2>
- </div>
-
- <div class="secret">
-  <h3>CLASSIFIED INSCRIPTION</h3>
-  <p>Some pages appear blank until Matt is alone. Others contain handwriting that resembles his own.</p>
-  <p>There are references to events that have not happened yet. One page contains a name that Matt has not spoken in ten years.</p>
-  <div class="quote">"You took too long."</div>
-  <p>— Unidentified voice recorded within the Grimoire</p>
- </div>
-</section>
+  <div class="secret">
+   <h3>CLASSIFIED INSCRIPTION</h3>
+   <p>Some pages appear blank until Matt is alone. Others contain handwriting that resembles his own.</p>
+   <p>There are references to events that have not happened yet. One page contains a name that Matt has not spoken in ten years.</p>
+   <div class="quote">“You took too long.”</div>
+   <p>— Unidentified voice recorded within the Grimoire</p>
+  </div>
+ </section>
+</main>
 
 <footer>
  <p>THE BOOK OF FORGOTTEN VOICES</p>
  <p>AN ARCHIVE OF THE WRITTEN ARTS</p>
  <p><a href="../grimoires.html">RETURN TO THE GRIMOIRE ARCHIVE</a></p>
- <p> ECHOES OF THE LAST VANGUARD </p>
+ <p>ECHOES OF THE LAST VANGUARD</p>
 </footer>
-
 </body>
 </html>
