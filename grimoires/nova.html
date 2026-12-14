@@ -28,12 +28,17 @@ header a:hover{color:#e9a9c6}
 .section-heading small{color:#d99bbd;letter-spacing:5px}
 .section-heading h2{font-size:32px;letter-spacing:3px;margin:12px 0}
 .section-heading p{color:#aaa0b7;line-height:1.7}
-.story{display:grid;gap:22px}
-.chapter{padding:30px 34px;background:linear-gradient(145deg,#211629,#120d1c);border:1px solid #68465f;position:relative}
-.chapter:before{content:"";position:absolute;top:0;left:0;width:4px;height:100%;background:#c37bb7}
-.chapter small{color:#ddaac9;letter-spacing:3px}
-.chapter h3{font-size:25px;color:#e2c0ed;margin:12px 0 18px}
-.chapter p{color:#d0c4d5;line-height:1.9;margin:0 0 14px}
+.book{max-width:940px;margin:70px auto;padding:clamp(28px,6vw,72px);background:linear-gradient(145deg,#211629,#120d1c 70%,#0b0812);border:1px solid #68465f;box-shadow:0 18px 55px #0008,inset 0 0 50px #c37bb70a;position:relative}
+.book:before{content:"";position:absolute;inset:14px;border:1px solid #ddaac92b;pointer-events:none}
+.book-intro,.chapter{position:relative;z-index:1}
+.book-intro{text-align:center;padding-bottom:38px;border-bottom:1px solid #986c9e55;margin-bottom:42px}
+.book-intro small,.chapter-kicker{color:#ddaac9;letter-spacing:4px;font-size:11px}
+.book-intro h2{font-size:clamp(28px,5vw,42px);letter-spacing:3px;margin:14px 0}
+.book-intro p{color:#c8bacd;line-height:1.8;max-width:680px;margin:0 auto 14px}
+.chapter{margin:0 0 58px;padding:0 0 48px;border-bottom:1px solid #68465f66}
+.chapter:last-of-type{border-bottom:0}
+.chapter h2{color:#e2c0ed;font-size:clamp(24px,4vw,32px);letter-spacing:2px;margin:12px 0 24px}
+.chapter p{color:#d0c4d5;font-size:17px;line-height:1.95;margin:0 0 18px}
 .chapter p:last-child{margin-bottom:0}
 .spell-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .spell{padding:25px;background:linear-gradient(145deg,#29182e,#120d1c);border:1px solid #725078;position:relative}
@@ -50,7 +55,7 @@ header a:hover{color:#e9a9c6}
 .quote{font-size:24px;font-style:italic;color:#e4c2e9;line-height:1.6}
 footer{text-align:center;padding:45px 20px;border-top:1px solid #49334f;color:#95869c;font-size:12px;letter-spacing:2px}
 footer a{color:#ddaac9;text-decoration:none}
-@media(max-width:700px){header{flex-direction:column;gap:14px}header a{margin:0 8px}.cover{min-height:550px}.spell-grid{grid-template-columns:1fr}.section{padding:55px 16px}.chapter{padding:25px 24px}}
+@media(max-width:700px){header{flex-direction:column;gap:14px}header a{margin:0 8px}.cover{min-height:550px}.spell-grid{grid-template-columns:1fr}.section{padding:55px 16px}.book{margin:35px 12px;padding:30px 24px}}
 </style>
 </head>
 <body>
@@ -70,63 +75,61 @@ footer a{color:#ddaac9;text-decoration:none}
  </div>
 </section>
 
-<section class="section">
- <div class="section-heading">
-  <small>THE LIFE OF NOVA</small>
-  <h2>THE SOUL BINDER</h2>
+<main class="book">
+ <div class="book-intro">
+  <small>ARCHIVE 002 — THE SOUL BINDER</small>
+  <h2>NOVA</h2>
   <p>Before she carried the responsibility of protecting others, Nova learned how to stand on her own.</p>
  </div>
- <div class="story">
   <article class="chapter">
-   <small>CHAPTER I</small>
-   <h3>A Childhood Between Two Countries</h3>
+   <div class="chapter-kicker">CHAPTER I</div>
+   <h2>A CHILDHOOD BETWEEN TWO COUNTRIES</h2>
    <p>Nova was born in England. When she was three years old, her father was relocated to Japan for business, and the family moved with him. She grew up in a comfortable household as an only child.</p>
    <p>From the outside, her home life offered stability. Emotionally, however, her parents remained distant. When she was young, Nova cared deeply and wanted their attention and affection. As the years passed without the closeness she hoped for, she gradually stopped trying to reach them.</p>
    <p>She learned to depend on herself. Independence became more than a habit; it became one of the foundations of her personality.</p>
   </article>
 
   <article class="chapter">
-   <small>CHAPTER II</small>
-   <h3>A Quiet and Curious Mind</h3>
+   <div class="chapter-kicker">CHAPTER II</div>
+   <h2>A QUIET AND CURIOUS MIND</h2>
    <p>Nova was introverted from an early age. She did not make many close friends and often preferred her own company. She was intelligent and loved learning, finding satisfaction in understanding the world around her.</p>
    <p>Drawing became one of her favorite ways to spend time. Mountains and landscapes were the subjects she loved most. She enjoyed looking out at nature and taking in the stillness of the mountains, then capturing the scenes in her drawings.</p>
    <p>There were no signs of Soul Magic in her childhood. Her connection to the Written Arts would come much later.</p>
   </article>
 
   <article class="chapter">
-   <small>CHAPTER III</small>
-   <h3>The Things She Loved</h3>
+   <div class="chapter-kicker">CHAPTER III</div>
+   <h2>THE THINGS SHE LOVED</h2>
    <p>As she grew older, Nova developed a genuine love of anime, especially fantasy. Before entering the Vanguard, she worked at an anime shop. It was a job she enjoyed because it brought her close to something she already loved.</p>
    <p>Reading, listening to rock music, and watching anime remained favorite ways to spend her free time. She continued to appreciate drawing and the natural landscapes that had always brought her peace.</p>
    <p>Nova also became interested in astrology. She is a Scorpio, a small detail she shares with Matt. She developed a talent for cooking, particularly Japanese cuisine, and especially enjoyed making sushi. She liked cooking for other people, even if she was not always comfortable expressing care in words.</p>
   </article>
 
   <article class="chapter">
-   <small>CHAPTER IV</small>
-   <h3>A Purpose Chosen</h3>
+   <div class="chapter-kicker">CHAPTER IV</div>
+   <h2>A PURPOSE CHOSEN</h2>
    <p>Nova did not grow up with a fixed dream of joining the Vanguard. Her sense of justice and her desire to protect people were already part of her, but the belief that protecting civilization could become her purpose developed gradually as she got older. There was no single defining incident that set her on that path.</p>
    <p>At twenty-three, Nova made the decision to join the Vanguard. It was there, when she entered its ranks, that her Soul Magic awakened and the Grimoire known as <em>The Book of the Bound Soul</em> became part of her life.</p>
    <p>Her intelligence and independence did not make the transition easy. Nova struggled most with working alongside other people. She was accustomed to relying on herself, and trusting teammates did not come naturally. She learned to function within the Vanguard, but she remained guarded and never became someone who easily placed her trust in others.</p>
   </article>
 
   <article class="chapter">
-   <small>CHAPTER V</small>
-   <h3>Five Years in the Vanguard</h3>
+   <div class="chapter-kicker">CHAPTER V</div>
+   <h2>FIVE YEARS IN THE VANGUARD</h2>
    <p>Nova became a capable and determined member of the Vanguard. She is fearless when facing danger, but that courage does not mean she is careless. Her commitment comes from the belief that civilization and the people within it are worth protecting.</p>
    <p>Even after years of service, Nova continued to keep most people at a distance. She could work with her fellow members without allowing them to know her deeply. Her independence remained strong, and at times she preferred to withdraw and be alone.</p>
    <p>By the time Matt joined the Vanguard at twenty-five, Nova had already spent five years serving within its ranks.</p>
   </article>
 
   <article class="chapter">
-   <small>CHAPTER VI</small>
-   <h3>A Friend She Could Trust</h3>
+   <div class="chapter-kicker">CHAPTER VI</div>
+   <h2>A FRIEND SHE COULD TRUST</h2>
    <p>Matt's cool, laid-back demeanor and the passion he brought to the things that mattered to him made an impression on Nova. Unlike most people, he did not make her feel pressured to open up. She found herself warming to him fairly quickly.</p>
    <p>Over time, Matt became the first person in the Vanguard whom Nova genuinely trusted and allowed herself to become close to. Their relationship grew into a close, strictly platonic friendship and a strong partnership. They became best friends and trusted combat companions.</p>
    <p>Around Matt, Nova shows a side of herself that most others rarely see. She becomes more outgoing and playful, often teasing him and giving him a hard time. Her sarcastic humor comes out frequently, especially when Matt is being mischievous. Their friendship gives her room to relax and enjoy herself without having to pretend to be someone else.</p>
    <p>Even with that trust, Nova does not easily show vulnerability. On the rare occasions Matt has seen her struggling, she has tried to hide it or act as though nothing happened. She remains fiercely independent, and she does not suddenly become an open book. Their bond is built on friendship, loyalty, trust, and mutual respect.</p>
   </article>
- </div>
-</section>
+</main>
 
 <section class="section">
  <div class="section-heading">
