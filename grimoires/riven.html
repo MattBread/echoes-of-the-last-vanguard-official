@@ -23,16 +23,20 @@ header a:hover{color:var(--rose)}
 .cover h2{color:var(--rose);font-size:21px;font-weight:normal;font-style:italic}
 .cover-line{width:120px;height:2px;background:var(--red);margin:28px auto}
 .cover p{color:#c4c2d1;letter-spacing:3px;font:12px Arial,sans-serif}
-.book{max-width:900px;margin:65px auto;padding:0 26px 30px}
-.book-intro{text-align:center;color:#d9c4cf;font-size:19px;font-style:italic;max-width:720px;margin:0 auto 48px}
-.chapter{padding:34px clamp(20px,5vw,52px);margin:24px 0;background:linear-gradient(145deg,#241421,#100b12);border:1px solid #754052;box-shadow:0 8px 25px #0006}
-.chapter small{color:var(--gold);letter-spacing:4px;font: bold 10px Arial,sans-serif}
-.chapter h2{color:var(--rose);font: bold 26px Arial,sans-serif;letter-spacing:1px;margin:10px 0 22px}
-.chapter p{color:#d2cbd5;margin:0 0 17px}
+.book{max-width:940px;margin:70px auto;padding:clamp(28px,6vw,72px);background:linear-gradient(145deg,#21131d,#120d1c 70%,#09070c);border:1px solid #68465f;box-shadow:0 18px 55px #0008,inset 0 0 50px #c37bb70a;position:relative}
+.book:before{content:"";position:absolute;inset:14px;border:1px solid #ddaac92b;pointer-events:none}
+.book-intro,.chapter{position:relative;z-index:1}
+.book-intro{text-align:center;padding-bottom:38px;border-bottom:1px solid #986c9e55;margin-bottom:42px;color:#d9c4cf;font-size:19px;font-style:italic;max-width:none}
+.chapter{margin:0 0 58px;padding:0 0 48px;border-bottom:1px solid #68465f66}
+.chapter:last-of-type{border-bottom:0}
+.chapter small{color:#ddaac9;letter-spacing:4px;font-size:11px}
+.chapter h2{color:#e2c0ed;font-size:clamp(24px,4vw,32px);letter-spacing:2px;margin:12px 0 24px}
+.chapter p{color:#d0c4d5;font-size:17px;line-height:1.95;margin:0 0 18px}
+.chapter p:last-child{margin-bottom:0}
 .closing{padding:45px 25px;text-align:center;color:#e5a0b2;font-size:24px;font-style:italic;line-height:1.6;border-top:1px solid #49303b;margin-top:42px}
 footer{text-align:center;padding:42px 20px;border-top:1px solid #49303b;color:#858397;font:12px Arial,sans-serif;letter-spacing:2px}
 footer a{color:var(--gold);text-decoration:none}
-@media(max-width:700px){header{flex-direction:column;gap:14px}.cover{min-height:500px}.book{padding:0 15px 25px}.chapter{padding:26px 22px}}
+@media(max-width:700px){header{flex-direction:column;gap:14px}header a{margin:0 8px}.cover{min-height:550px}.book{margin:35px 12px;padding:30px 24px}}
 </style>
 </head>
 <body>
