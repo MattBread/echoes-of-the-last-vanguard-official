@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,348 +5,61 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/png" href="../images/characters/favicon.png.png">
 <title>The Book of the Iron Covenant | Echoes of the Last Vanguard</title>
-
 <style>
 *{box-sizing:border-box}
-
-:root{
- --gold:#e0a052;
- --blue:#aeb7c2;
- --dark:#090a0d;
- --panel:#171a20;
- --red:#a94e2e;
-}
-
-body{
- margin:0;
- background:#090a0d;
- color:#eeeaf5;
- font-family:Georgia,'Times New Roman',serif;
-}
-
-header{
- padding:18px 6%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- border-bottom:1px solid #48413a;
- background:#0c0d10;
- position:sticky;
- top:0;
- z-index:10;
-}
-
-.logo{
- color:var(--gold);
- letter-spacing:3px;
- font-size:13px;
- font-weight:bold;
-}
-
-header a{
- color:#c9c5d8;
- text-decoration:none;
- font-size:12px;
- letter-spacing:2px;
- margin-left:20px;
-}
-
+:root{--gold:#e0a052;--blue:#aeb7c2;--dark:#090a0d;--panel:#171a20;--red:#a94e2e}
+body{margin:0;background:#090a0d;color:#eeeaf5;font-family:Georgia,'Times New Roman',serif}
+header{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #48413a;background:#0c0d10;position:sticky;top:0;z-index:10}
+.logo{color:var(--gold);letter-spacing:3px;font-size:13px;font-weight:bold}
+header a{color:#c9c5d8;text-decoration:none;font-size:12px;letter-spacing:2px;margin-left:20px}
 header a:hover{color:var(--gold)}
-
-.cover{
- min-height:690px;
- padding:90px 20px;
- display:flex;
- align-items:center;
- justify-content:center;
- text-align:center;
- position:relative;
- overflow:hidden;
- background:
- radial-gradient(ellipse at center,#59402a 0%,#25201b 35%,#090a0d 75%);
- border-bottom:5px solid var(--gold);
-}
-
-.cover:before{
- content:"";
- position:absolute;
- width:500px;
- height:500px;
- border:1px solid #d4a05b55;
- border-radius:50%;
- box-shadow:0 0 80px #c27a3033,inset 0 0 80px #c27a3022;
-}
-
-.cover:after{
- content:"";
- position:absolute;
- width:350px;
- height:350px;
- border:1px solid #d8bd8244;
- transform:rotate(45deg);
-}
-
-.cover-content{
- position:relative;
- z-index:2;
- max-width:800px;
-}
-
-.cover-symbol{
- font-size:100px;
- color:#f0ae5e;
- text-shadow:0 0 25px #e58b35,0 0 75px #b76c2c;
- margin-bottom:20px;
-}
-
-.cover-kicker{
- color:var(--gold);
- letter-spacing:7px;
- font-size:12px;
-}
-
-.cover h1{
- font-size:clamp(42px,8vw,82px);
- line-height:1;
- text-transform:uppercase;
- letter-spacing:4px;
- margin:22px 0;
- text-shadow:4px 4px #17120e;
-}
-
-.cover h2{
- color:#d6bd9e;
- font-size:22px;
- font-weight:normal;
- font-style:italic;
-}
-
-.cover-line{
- width:120px;
- height:2px;
- background:var(--gold);
- margin:30px auto;
-}
-
-.cover p{
- color:#c4c2d1;
- letter-spacing:3px;
- font-size:12px;
-}
-
-.section{
- max-width:1100px;
- margin:auto;
- padding:75px 22px;
-}
-
-.section-heading{
- text-align:center;
- margin-bottom:45px;
-}
-
-.section-heading small{
- color:var(--gold);
- letter-spacing:5px;
-}
-
-.section-heading h2{
- font-size:35px;
- letter-spacing:3px;
- margin:12px 0;
-}
-
-.section-heading p{
- color:#aaa9ba;
- line-height:1.7;
-}
-
-.comic-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:20px;
-}
-
-.panel{
- min-height:300px;
- position:relative;
- overflow:hidden;
- border:5px solid #aaa49a;
- background:#202127;
- box-shadow:0 8px 25px #0009;
-}
-
-.panel-art{
- min-height:300px;
- display:flex;
- flex-direction:column;
- justify-content:flex-end;
- padding:25px;
- position:relative;
- background:
- radial-gradient(circle at 70% 30%,#d18a4355,transparent 30%),
- linear-gradient(145deg,#494039,#1c1d21 65%,#090a0d);
-}
-
-.panel-art:before{
- content:"";
- position:absolute;
- inset:12px;
- border:1px solid #e0a05244;
- pointer-events:none;
-}
-
-.panel-number{
- position:absolute;
- top:22px;
- left:24px;
- color:var(--gold);
- font-size:12px;
- letter-spacing:3px;
-}
-
-.panel-art h3{
- font-size:28px;
- margin:0 0 10px;
- text-transform:uppercase;
- position:relative;
- text-shadow:2px 2px #000;
-}
-
-.panel-art p{
- position:relative;
- color:#dddbea;
- line-height:1.6;
- max-width:450px;
- margin:0;
-}
-
-.panel-wide{
- grid-column:span 2;
-}
-
-.panel-wide .panel-art{
- min-height:390px;
- background:
- radial-gradient(ellipse at 50% 40%,#e09a4d55,transparent 40%),
- linear-gradient(135deg,#393027,#17181c 60%,#090a0d);
-}
-
-.spell-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:16px;
-}
-
-.spell{
- padding:25px;
- background:linear-gradient(145deg,#24201c,#101115);
- border:1px solid #65513d;
- position:relative;
-}
-
-.spell:before{
- content:"";
- position:absolute;
- top:0;
- left:0;
- width:4px;
- height:100%;
- background:var(--gold);
-}
-
-.spell small{
- color:var(--gold);
- letter-spacing:3px;
-}
-
-.spell h3{
- font-size:23px;
- margin:12px 0;
- color:#e5bc8b;
-}
-
-.spell p{
- color:#bcbacb;
- line-height:1.7;
-}
-
-.cost{
- padding:35px;
- border:1px solid #a05d38;
- background:linear-gradient(135deg,#302018,#11101c);
- text-align:center;
-}
-
-.cost h3{
- color:#edb27a;
- letter-spacing:3px;
-}
-
-.cost p{
- max-width:700px;
- margin:15px auto;
- line-height:1.8;
- color:#d0c2cb;
-}
-
-.secret{
- padding:40px;
- background:#111116;
- border:1px dashed #a17b51;
- text-align:center;
-}
-
-.secret h3{
- color:#e0b27c;
- letter-spacing:4px;
-}
-
-.secret p{
- color:#b9b2c9;
- line-height:1.8;
-}
-
-.quote{
- font-size:24px;
- font-style:italic;
- color:#e8c08e;
- line-height:1.6;
-}
-
-footer{
- text-align:center;
- padding:45px 20px;
- border-top:1px solid #48413a;
- color:#858397;
- font-size:12px;
- letter-spacing:2px;
-}
-
-footer a{
- color:var(--gold);
- text-decoration:none;
-}
-
-@media(max-width:700px){
- header{flex-direction:column;gap:14px}
- header a{margin:0 8px}
- .cover{min-height:550px}
- .comic-grid,.spell-grid{grid-template-columns:1fr}
- .panel-wide{grid-column:span 1}
- .section{padding:55px 16px}
-}
+.cover{min-height:690px;padding:90px 20px;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#59402a 0%,#25201b 35%,#090a0d 75%);border-bottom:5px solid var(--gold)}
+.cover:before{content:"";position:absolute;width:500px;height:500px;border:1px solid #d4a05b55;border-radius:50%;box-shadow:0 0 80px #c27a3033,inset 0 0 80px #c27a3022}
+.cover:after{content:"";position:absolute;width:350px;height:350px;border:1px solid #d8bd8244;transform:rotate(45deg)}
+.cover-content{position:relative;z-index:2;max-width:800px}
+.cover-symbol{font-size:100px;color:#f0ae5e;text-shadow:0 0 25px #e58b35,0 0 75px #b76c2c;margin-bottom:20px}
+.cover-kicker{color:var(--gold);letter-spacing:7px;font-size:12px}
+.cover h1{font-size:clamp(42px,8vw,82px);line-height:1;text-transform:uppercase;letter-spacing:4px;margin:22px 0;text-shadow:4px 4px #17120e}
+.cover h2{color:#d6bd9e;font-size:22px;font-weight:normal;font-style:italic}
+.cover-line{width:120px;height:2px;background:var(--gold);margin:30px auto}
+.cover p{color:#c4c2d1;letter-spacing:3px;font-size:12px}
+.book{max-width:940px;margin:70px auto;padding:clamp(28px,6vw,72px);background:linear-gradient(145deg,#211b19,#121113 70%,#0a0a0c);border:1px solid #65513d;box-shadow:0 18px 55px #0008,inset 0 0 50px #d49b4b0a;position:relative}
+.book:before{content:"";position:absolute;inset:14px;border:1px solid #d8bd822b;pointer-events:none}
+.book-intro,.chapter,.lore-section{position:relative;z-index:1}
+.book-intro{text-align:center;padding-bottom:38px;border-bottom:1px solid #8c704b55;margin-bottom:42px}
+.book-intro small,.chapter-kicker,.lore-kicker{color:var(--gold);letter-spacing:4px;font-size:11px}
+.book-intro h2{font-size:clamp(28px,5vw,42px);letter-spacing:3px;margin:14px 0}
+.book-intro p{color:#c5bdb5;line-height:1.8;max-width:680px;margin:0 auto 14px}
+.chapter{margin:0 0 58px;padding:0 0 48px;border-bottom:1px solid #65513d66}
+.chapter:last-of-type{border-bottom:0}
+.chapter h2{color:#e5bc8b;font-size:clamp(24px,4vw,32px);letter-spacing:2px;margin:12px 0 24px}
+.chapter p,.lore-section p{color:#d0cede;font-size:17px;line-height:1.95;margin:0 0 18px}
+.chapter blockquote{margin:28px auto;padding:18px 24px;max-width:700px;border-left:3px solid var(--gold);background:#12100e;color:#e5c79f;font-size:20px;font-style:italic;line-height:1.7}
+.lore-section{margin-top:65px;padding-top:45px;border-top:2px solid #d8bd8255}
+.lore-section h2{text-align:center;font-size:clamp(25px,4vw,34px);letter-spacing:3px;margin:12px 0 18px}
+.lore-intro{text-align:center;max-width:720px;margin:0 auto 35px!important;color:#aaa9ba!important}
+.spell-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.spell{padding:25px;background:linear-gradient(145deg,#24201c,#101115);border:1px solid #65513d;position:relative}
+.spell:before{content:"";position:absolute;top:0;left:0;width:4px;height:100%;background:var(--gold)}
+.spell small{color:var(--gold);letter-spacing:3px}
+.spell h3{font-size:23px;margin:12px 0;color:#e5bc8b}
+.spell p{color:#bcbacb;line-height:1.7;font-size:15px;margin:0}
+.cost{padding:35px;border:1px solid #a05d38;background:linear-gradient(135deg,#302018,#11101c);text-align:center}
+.cost h3{color:#edb27a;letter-spacing:3px}
+.cost p{max-width:700px;margin:15px auto;line-height:1.8;color:#d0c2cb}
+.secret{padding:40px;background:#111116;border:1px dashed #a17b51;text-align:center}
+.secret h3{color:#e0b27c;letter-spacing:4px}
+.secret p{color:#b9b2c9;line-height:1.8}
+.quote{font-size:24px;font-style:italic;color:#e8c08e;line-height:1.6}
+footer{text-align:center;padding:45px 20px;border-top:1px solid #48413a;color:#858397;font-size:12px;letter-spacing:2px}
+footer a{color:var(--gold);text-decoration:none}
+@media(max-width:700px){header{flex-direction:column;gap:14px}header a{margin:0 8px}.cover{min-height:550px}.book{margin:35px 12px;padding:30px 24px}.spell-grid{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
-
 <header>
  <div class="logo">ECHOES OF THE LAST VANGUARD</div>
- <nav>
-  <a href="../grimoires.html">ARCHIVE</a>
-  <a href="../index.html">HOME</a>
- </nav>
+ <nav><a href="../grimoires.html">ARCHIVE</a><a href="../index.html">HOME</a></nav>
 </header>
 
 <section class="cover">
@@ -361,121 +73,113 @@ footer a{
  </div>
 </section>
 
-<section class="section">
- <div class="section-heading">
-  <small>ISSUE ONE</small>
-  <h2>THE LAST COMMAND</h2>
-  <p>A commander can give an order. But can he live with the ones he could not save?</p>
+<main class="book">
+ <div class="book-intro">
+  <small>ARCHIVE 003 — THE COMMANDER</small>
+  <h2>KAEL</h2>
+  <p>Kael is a strong, understanding, and approachable leader who has devoted eighteen years to the Vanguard. Though he carries the weight of command quietly, his first responsibility has always been protecting the people who serve under him.</p>
+  <p>His Grimoire, <em>The Book of the Iron Covenant</em>, is bound to Dominion Magic.</p>
  </div>
 
- <div class="comic-grid">
+ <article class="chapter">
+  <div class="chapter-kicker">CHAPTER I</div>
+  <h2>BORN INTO DUTY</h2>
+  <p>Kael was born in Japan into a family shaped by military service. His father served in the military and encouraged both of his sons to follow the same path. To him, service was a tradition worth carrying forward.</p>
+  <p>Kael and his older brother got along during their childhood. They shared a good relationship, and their differences had not yet become a source of conflict.</p>
+  <p>Kael admired his father to a degree, but their relationship was somewhere between close and distant. There was respect between them, even if they did not always see eye to eye.</p>
+  <p>As Kael grew older, the expectations surrounding him became harder to accept. He would have to find his own reasons for choosing a life of service.</p>
+ </article>
 
-  <div class="panel">
-   <div class="panel-art">
-    <div class="panel-number">PANEL 01</div>
-    <h3>The Retreat</h3>
-    <p>Ten years after the Collapse, Kael remembers the battlefield where his battalion was ordered to fall back. The horizon burned behind them.</p>
-   </div>
-  </div>
+ <article class="chapter">
+  <div class="chapter-kicker">CHAPTER II</div>
+  <h2>THE REBELLIOUS YEARS</h2>
+  <p>As a teenager, Kael was rebellious. He questioned authority, pushed against expectations, and often argued with his father. The two did not always agree about the direction Kael's life should take.</p>
+  <p>During those years, Kael gradually began developing a stronger sense of responsibility. It was not something he had simply been born with. It grew as he matured and began to understand the importance of his choices.</p>
+  <p>When Kael was eighteen, his mother died from an illness. Her death came before the Collapse and changed the way he looked at life.</p>
+  <p>After losing her, Kael began taking things more seriously. His rebelliousness gave way to greater discipline. He started thinking more carefully about his future and the person he wanted to become.</p>
+ </article>
 
-  <div class="panel">
-   <div class="panel-art">
-    <div class="panel-number">PANEL 02</div>
-    <h3>The Covenant</h3>
-    <p>In the ruins of an abandoned command post, Kael discovers an iron-bound Grimoire. Its pages open to a command written in his own handwriting.</p>
-   </div>
-  </div>
+ <article class="chapter">
+  <div class="chapter-kicker">CHAPTER III</div>
+  <h2>TWO DIFFERENT PATHS</h2>
+  <p>At twenty, Kael joined the Vanguard. His decision was shaped by his desire to protect people. His father's influence had been part of his upbringing, but Kael chose the Vanguard because he wanted to stand between others and the dangers threatening them.</p>
+  <p>His father lived long enough to see him join. Four years later, when Kael was twenty-four, his father died. His death also occurred before the Collapse.</p>
+  <p>After their father's death, the relationship between Kael and his older brother broke down. Their father had wanted both sons to follow military service, but they had chosen different paths. Kael had joined the Vanguard, while his older brother joined the Water Special Forces.</p>
+  <p>His brother blamed Kael for his decision. The disagreement became a falling-out, and the brothers stopped communicating. His older brother now refuses to speak to him.</p>
+  <p>Kael has never stopped trying to repair their relationship. They had once been close, and despite the distance that followed their father's death, Kael still hopes they might find a way back to one another.</p>
+  <p>By twenty-four, Kael had lost both parents and become estranged from the brother he had grown up alongside.</p>
+ </article>
 
-  <div class="panel panel-wide">
-   <div class="panel-art">
-    <div class="panel-number">PANEL 03 — THE LINE HOLDS</div>
-    <h3>Iron Wall</h3>
-    <p>With his soldiers trapped behind him, Kael inscribes his first defensive spell. An immense barrier rises from the earth as something strikes from the darkness beyond it.</p>
-   </div>
-  </div>
+ <article class="chapter">
+  <div class="chapter-kicker">CHAPTER IV</div>
+  <h2>THE MAKING OF A COMMANDER</h2>
+  <p>Kael was already a strong leader when he joined the Vanguard. Over the years, he worked his way through the ranks, earning greater responsibility through his service and experience.</p>
+  <p>He became known as an understanding and approachable leader. He did not believe that command meant keeping people at a distance or demanding obedience through fear. He wanted his soldiers to know they could come to him and trust his judgment.</p>
+  <p>Kael placed the safety of the people under his command ahead of his own. To him, being responsible for soldiers meant doing everything he could to bring them home.</p>
+  <p>But he rarely spoke about what that responsibility cost him. He kept the weight of command to himself, even when the decisions and the lives entrusted to him became difficult to carry.</p>
+  <p>Through eighteen years of service, Kael rose through the Vanguard until he became its Commander. His position was not handed to him. He worked his way there.</p>
+ </article>
 
-  <div class="panel">
-   <div class="panel-art">
-    <div class="panel-number">PANEL 04</div>
-    <h3>The Missing</h3>
-    <p>The official Vanguard report declares the battalion lost. But a broken transmission contains a voice that should have gone silent years ago.</p>
-   </div>
-  </div>
+ <article class="chapter">
+  <div class="chapter-kicker">CHAPTER V</div>
+  <h2>THE WEIGHT OF SILENCE</h2>
+  <p>During a Vanguard deployment, Kael served as a combat partner to Garrick. Their friendship grew through shared interests and the hardships they experienced together. It was not built around one dramatic rescue, but through time spent working alongside one another.</p>
+  <p>Garrick sometimes notices that Kael carries something beneath his calm exterior. He can tell that there are things weighing on his friend, but Kael has never told him about the loss of his parents, the separation from his brother, or the regrets he carries from his youth.</p>
+  <p>Garrick does not pressure him. He leaves Kael alone about it, respecting the boundaries his friend keeps. Even with their friendship, Kael generally keeps people at a distance.</p>
+  <p>Away from the Vanguard, Kael enjoys fishing and hunting. He prefers doing both alone, finding comfort in the solitude. His favorite place to escape is Mount Aino in Japan, where he can spend time in the mountains away from the responsibilities of command.</p>
+  <p>He occasionally listens to rock music, though music is not a major passion for him. Kael has never had a romantic relationship, has never married, and has no children.</p>
+  <p>He rarely shares his regrets with anyone. Among them are many things from his youth, including the way he treated his father. Those memories remain his to carry.</p>
+ </article>
 
-  <div class="panel">
-   <div class="panel-art">
-    <div class="panel-number">PANEL 05</div>
-    <h3>The Burden</h3>
-    <p>Kael can shield an entire squad, but every impact against his defenses tears at his own body. A commander cannot protect everyone without paying a price.</p>
-   </div>
-  </div>
+ <article class="chapter">
+  <div class="chapter-kicker">CHAPTER VI</div>
+  <h2>THE MAN WHO STANDS BETWEEN</h2>
+  <p>At thirty-eight, Kael has spent eighteen years serving the Vanguard. He has become a capable Commander, but the responsibilities of the position have gradually exhausted him.</p>
+  <p>He feels trapped by the job. At times, he wishes he could return to being an ordinary Vanguard soldier, without the constant weight of command. He is considering resigning, not because he has stopped caring about protecting people, but because the burden has become difficult to carry.</p>
+  <p>Kael keeps those feelings to himself. He does not let the soldiers under his command see how much the responsibility weighs on him. He has spent years putting their safety first, even when it means ignoring his own needs.</p>
+  <p>Then Matt joins the Vanguard.</p>
+  <p>Their relationship does not begin easily. Matt's laid-back, mischievous, and adventurous nature clashes with Kael's disciplined and structured approach. Kael finds it difficult to understand someone who seems so willing to challenge authority and take things less seriously than he believes they should.</p>
+  <p>But as time passes, the friction between them begins to change. Kael recognizes parts of his younger self in Matt: the rebellious streak, the adventurous spirit, and the tendency to challenge expectations. He also sees potential in him.</p>
+  <p>They eventually become friends. Kael comes to trust Matt and wants to help him grow. He takes on the role of mentor, guiding him toward becoming a capable leader. He believes Matt can be trusted with important responsibilities and with the future of the Vanguard.</p>
+  <p>For Kael, leadership has never been about standing above the people who follow him. It has always been about standing between them and the danger ahead.</p>
+  <blockquote>“A true commander does not lead from above. He stands between his people and the danger ahead.”</blockquote>
+  <p>It is the principle he has tried to live by throughout his years of service, even when the weight of that promise has become almost too much to bear.</p>
+ </article>
 
- </div>
-</section>
-
-<section class="section">
- <div class="section-heading">
-  <small>THE WRITTEN ARTS</small>
+ <section class="lore-section">
+  <div class="lore-kicker">THE WRITTEN ARTS</div>
   <h2>THE FOUR KNOWN SPELLS</h2>
-  <p>Every spell must be inscribed. Every inscription demands concentration and a price.</p>
- </div>
-
- <div class="spell-grid">
-
-  <div class="spell">
-   <small>SPELL 01</small>
-   <h3>Iron Wall</h3>
-   <p>Creates a powerful defensive barrier capable of stopping incoming attacks and shielding those behind Kael.</p>
+  <p class="lore-intro">The known inscriptions of Kael's Dominion Magic are recorded within The Book of the Iron Covenant.</p>
+  <div class="spell-grid">
+   <div class="spell"><small>SPELL 01</small><h3>Iron Wall</h3><p>Creates a powerful defensive barrier capable of stopping incoming attacks and shielding those behind Kael.</p></div>
+   <div class="spell"><small>SPELL 02</small><h3>Command Seal</h3><p>Marks an area with a binding command, strengthening Kael's control over the battlefield and the ground he protects.</p></div>
+   <div class="spell"><small>SPELL 03</small><h3>Thousandfold Guard</h3><p>Forms overlapping layers of defense around allies. Each layer absorbs part of an incoming force.</p></div>
+   <div class="spell"><small>SPELL 04 — UNKNOWN LIMITS</small><h3>Final Authority</h3><p>Establishes a vast defensive territory, allowing Kael to hold a position against overwhelming pressure.</p></div>
   </div>
+ </section>
 
-  <div class="spell">
-   <small>SPELL 02</small>
-   <h3>Command Seal</h3>
-   <p>Marks an area with a binding command, strengthening Kael's control over the battlefield and the ground he protects.</p>
-  </div>
-
-  <div class="spell">
-   <small>SPELL 03</small>
-   <h3>Thousandfold Guard</h3>
-   <p>Forms overlapping layers of defense around allies. Each layer absorbs part of an incoming force.</p>
-  </div>
-
-  <div class="spell">
-   <small>SPELL 04 — UNKNOWN LIMITS</small>
-   <h3>Final Authority</h3>
-   <p>Establishes a vast defensive territory, allowing Kael to hold a position against overwhelming pressure.</p>
-  </div>
-
- </div>
-</section>
-
-<section class="section">
- <div class="section-heading">
-  <small>THE CONSEQUENCE</small>
+ <section class="lore-section">
+  <div class="lore-kicker">THE CONSEQUENCE</div>
   <h2>THE PRICE OF DOMINION MAGIC</h2>
- </div>
+  <div class="cost">
+   <h3>THE WALL MUST BEAR THE WEIGHT</h3>
+   <p>Kael's defenses absorb tremendous force, but that force does not simply disappear. The wider and stronger his barriers become, the more pressure and damage his own body must endure.</p>
+   <p>He can keep a line standing long after it should have fallen. The question is how much of himself will remain when the battle ends.</p>
+  </div>
+ </section>
 
- <div class="cost">
-  <h3>THE WALL MUST BEAR THE WEIGHT</h3>
-  <p>Kael's defenses absorb tremendous force, but that force does not simply disappear. The wider and stronger his barriers become, the more pressure and damage his own body must endure.</p>
-  <p>He can keep a line standing long after it should have fallen. The question is how much of himself will remain when the battle ends.</p>
- </div>
-</section>
-
-<section class="section">
- <div class="section-heading">
-  <small>RESTRICTED ARCHIVE</small>
+ <section class="lore-section">
+  <div class="lore-kicker">RESTRICTED ARCHIVE</div>
   <h2>THE BATTALION THAT NEVER RETURNED</h2>
- </div>
-
- <div class="secret">
-  <h3>CLASSIFIED INSCRIPTION</h3>
-  <p>Vanguard records claim Kael's battalion was lost during a retreat. The surviving documents are incomplete, and the final transmission was sealed.</p>
-  <p>One soldier may have survived. Somewhere beyond the known settlements, someone may still know what happened that night.</p>
-  <div class="quote">"You left us behind."</div>
-  <p>— Unidentified voice recovered from a damaged military transmission</p>
- </div>
-</section>
+  <div class="secret">
+   <h3>CLASSIFIED INSCRIPTION</h3>
+   <p>Vanguard records claim Kael's battalion was lost during a retreat. The surviving documents are incomplete, and the final transmission was sealed.</p>
+   <p>One soldier may have survived. Somewhere beyond the known settlements, someone may still know what happened that night.</p>
+   <div class="quote">“You left us behind.”</div>
+   <p>— Unidentified voice recovered from a damaged military transmission</p>
+  </div>
+ </section>
+</main>
 
 <footer>
  <p>THE BOOK OF THE IRON COVENANT</p>
@@ -483,6 +187,5 @@ footer a{
  <p><a href="../grimoires.html">RETURN TO THE GRIMOIRE ARCHIVE</a></p>
  <p>ECHOES OF THE LAST VANGUARD</p>
 </footer>
-
 </body>
 </html>
