@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,348 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/png" href="../images/characters/favicon.png.png">
 <title>The Book of the Living Vein | Echoes of the Last Vanguard</title>
-
 <style>
 *{box-sizing:border-box}
-
-:root{
- --gold:#b9d8c5;
- --blue:#75cba0;
- --dark:#080e0c;
- --panel:#111b17;
- --red:#397d5c;
-}
-
-body{
- margin:0;
- background:#080e0c;
- color:#eeeaf5;
- font-family:Georgia,'Times New Roman',serif;
-}
-
-header{
- padding:18px 6%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- border-bottom:1px solid #344a3d;
- background:#090f0c;
- position:sticky;
- top:0;
- z-index:10;
-}
-
-.logo{
- color:var(--gold);
- letter-spacing:3px;
- font-size:13px;
- font-weight:bold;
-}
-
-header a{
- color:#c9d8ce;
- text-decoration:none;
- font-size:12px;
- letter-spacing:2px;
- margin-left:20px;
-}
-
-header a:hover{color:var(--gold)}
-
-.cover{
- min-height:690px;
- padding:90px 20px;
- display:flex;
- align-items:center;
- justify-content:center;
- text-align:center;
- position:relative;
- overflow:hidden;
- background:
- radial-gradient(ellipse at center,#244b38 0%,#12251b 35%,#080e0c 75%);
- border-bottom:5px solid var(--blue);
-}
-
-.cover:before{
- content:"";
- position:absolute;
- width:500px;
- height:500px;
- border:1px solid #75cba055;
- border-radius:50%;
- box-shadow:0 0 80px #4aa87833,inset 0 0 80px #4aa87822;
-}
-
-.cover:after{
- content:"";
- position:absolute;
- width:350px;
- height:350px;
- border:1px solid #b9d8c544;
- transform:rotate(45deg);
-}
-
-.cover-content{
- position:relative;
- z-index:2;
- max-width:800px;
-}
-
-.cover-symbol{
- font-size:100px;
- color:#a9f0c7;
- text-shadow:0 0 25px #75cba0,0 0 75px #397d5c;
- margin-bottom:20px;
-}
-
-.cover-kicker{
- color:var(--gold);
- letter-spacing:7px;
- font-size:12px;
-}
-
-.cover h1{
- font-size:clamp(42px,8vw,82px);
- line-height:1;
- text-transform:uppercase;
- letter-spacing:4px;
- margin:22px 0;
- text-shadow:4px 4px #102017;
-}
-
-.cover h2{
- color:#b5e4c9;
- font-size:22px;
- font-weight:normal;
- font-style:italic;
-}
-
-.cover-line{
- width:120px;
- height:2px;
- background:var(--blue);
- margin:30px auto;
-}
-
-.cover p{
- color:#c4d2c9;
- letter-spacing:3px;
- font-size:12px;
-}
-
-.section{
- max-width:1100px;
- margin:auto;
- padding:75px 22px;
-}
-
-.section-heading{
- text-align:center;
- margin-bottom:45px;
-}
-
-.section-heading small{
- color:var(--gold);
- letter-spacing:5px;
-}
-
-.section-heading h2{
- font-size:35px;
- letter-spacing:3px;
- margin:12px 0;
-}
-
-.section-heading p{
- color:#aaa9ba;
- line-height:1.7;
-}
-
-.comic-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:20px;
-}
-
-.panel{
- min-height:300px;
- position:relative;
- overflow:hidden;
- border:5px solid #b9d0c0;
- background:#142019;
- box-shadow:0 8px 25px #0009;
-}
-
-.panel-art{
- min-height:300px;
- display:flex;
- flex-direction:column;
- justify-content:flex-end;
- padding:25px;
- position:relative;
- background:
- radial-gradient(circle at 70% 30%,#5bba8655,transparent 30%),
- linear-gradient(145deg,#294a36,#111b15 65%,#080e0c);
-}
-
-.panel-art:before{
- content:"";
- position:absolute;
- inset:12px;
- border:1px solid #b9d8c544;
- pointer-events:none;
-}
-
-.panel-number{
- position:absolute;
- top:22px;
- left:24px;
- color:var(--gold);
- font-size:12px;
- letter-spacing:3px;
-}
-
-.panel-art h3{
- font-size:28px;
- margin:0 0 10px;
- text-transform:uppercase;
- position:relative;
- text-shadow:2px 2px #000;
-}
-
-.panel-art p{
- position:relative;
- color:#dce9df;
- line-height:1.6;
- max-width:450px;
- margin:0;
-}
-
-.panel-wide{
- grid-column:span 2;
-}
-
-.panel-wide .panel-art{
- min-height:390px;
- background:
- radial-gradient(ellipse at 50% 40%,#68bd8b55,transparent 40%),
- linear-gradient(135deg,#203e2b,#111b15 60%,#080e0c);
-}
-
-.spell-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:16px;
-}
-
-.spell{
- padding:25px;
- background:linear-gradient(145deg,#17271d,#0c130e);
- border:1px solid #496d55;
- position:relative;
-}
-
-.spell:before{
- content:"";
- position:absolute;
- top:0;
- left:0;
- width:4px;
- height:100%;
- background:var(--blue);
-}
-
-.spell small{
- color:var(--gold);
- letter-spacing:3px;
-}
-
-.spell h3{
- font-size:23px;
- margin:12px 0;
- color:#a9e6c0;
-}
-
-.spell p{
- color:#bfcfc3;
- line-height:1.7;
-}
-
-.cost{
- padding:35px;
- border:1px solid #477b5a;
- background:linear-gradient(135deg,#182c20,#101812);
- text-align:center;
-}
-
-.cost h3{
- color:#a9e2bb;
- letter-spacing:3px;
-}
-
-.cost p{
- max-width:700px;
- margin:15px auto;
- line-height:1.8;
- color:#c8d6cb;
-}
-
-.secret{
- padding:40px;
- background:#111a14;
- border:1px dashed #6c9478;
- text-align:center;
-}
-
-.secret h3{
- color:#b5e3c3;
- letter-spacing:4px;
-}
-
-.secret p{
- color:#b9c9bd;
- line-height:1.8;
-}
-
-.quote{
- font-size:24px;
- font-style:italic;
- color:#a9e6c0;
- line-height:1.6;
-}
-
-footer{
- text-align:center;
- padding:45px 20px;
- border-top:1px solid #344a3d;
- color:#858f87;
- font-size:12px;
- letter-spacing:2px;
-}
-
-footer a{
- color:var(--gold);
- text-decoration:none;
-}
-
-@media(max-width:700px){
- header{flex-direction:column;gap:14px}
- header a{margin:0 8px}
- .cover{min-height:550px}
- .comic-grid,.spell-grid{grid-template-columns:1fr}
- .panel-wide{grid-column:span 1}
- .section{padding:55px 16px}
-}
+:root{--gold:#b9d8c5;--rose:#a9e6c0;--dark:#080e0c;--panel:#111b17;--red:#397d5c}
+body{margin:0;background:var(--dark);color:#eeeaf5;font-family:Georgia,'Times New Roman',serif;line-height:1.85}
+header{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #344a3d;background:#090f0c;position:sticky;top:0;z-index:10}
+.logo{color:var(--gold);letter-spacing:3px;font:bold 13px Arial,sans-serif}
+header a{color:#c9d8ce;text-decoration:none;font:12px Arial,sans-serif;letter-spacing:2px;margin-left:20px}
+header a:hover{color:var(--rose)}
+.cover{min-height:590px;padding:80px 20px;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#244b38 0%,#12251b 35%,#080e0c 75%);border-bottom:5px solid var(--red)}
+.cover:before{content:"";position:absolute;width:440px;height:440px;border:1px solid #75cba055;border-radius:50%;box-shadow:0 0 80px #4aa87833,inset 0 0 80px #4aa87822}
+.cover:after{content:"";position:absolute;width:310px;height:310px;border:1px solid #b9d8c544;transform:rotate(45deg)}
+.cover-content{position:relative;z-index:2;max-width:800px}
+.cover-symbol{font-size:90px;color:#a9f0c7;text-shadow:0 0 25px #75cba0,0 0 75px #397d5c;margin-bottom:18px}
+.cover-kicker{color:var(--gold);letter-spacing:6px;font:12px Arial,sans-serif}
+.cover h1{font:bold clamp(40px,8vw,76px)/1.05 Arial,sans-serif;text-transform:uppercase;letter-spacing:3px;margin:22px 0;text-shadow:4px 4px #102017}
+.cover h2{color:#b5e4c9;font-size:21px;font-weight:normal;font-style:italic}
+.cover-line{width:120px;height:2px;background:var(--red);margin:28px auto}
+.cover p{color:#c4d2c9;letter-spacing:3px;font:12px Arial,sans-serif}
+.book{max-width:940px;margin:70px auto;padding:clamp(28px,6vw,72px);background:linear-gradient(145deg,#17271d,#101812 70%,#080e0c);border:1px solid #496d55;box-shadow:0 18px 55px #0008,inset 0 0 50px #75cba00a;position:relative}
+.book:before{content:"";position:absolute;inset:14px;border:1px solid #b9d8c544;pointer-events:none}
+.book-intro,.chapter{position:relative;z-index:1}
+.book-intro{text-align:center;padding-bottom:38px;border-bottom:1px solid #75cba055;margin-bottom:42px;color:#d5e5d9;font-size:19px;font-style:italic}
+.chapter{margin:0 0 58px;padding:0 0 48px;border-bottom:1px solid #496d5566}
+.chapter:last-of-type{border-bottom:0}
+.chapter small{color:#b9d8c5;letter-spacing:4px;font-size:11px}
+.chapter h2{color:#a9e6c0;font-size:clamp(24px,4vw,32px);letter-spacing:2px;margin:12px 0 24px}
+.chapter p{color:#c8d6cb;font-size:17px;line-height:1.95;margin:0 0 18px}
+.chapter p:last-child{margin-bottom:0}
+.closing{padding:45px 25px;text-align:center;color:#a9e6c0;font-size:24px;font-style:italic;line-height:1.6;border-top:1px solid #344a3d;margin-top:42px}
+footer{text-align:center;padding:42px 20px;border-top:1px solid #344a3d;color:#858f87;font:12px Arial,sans-serif;letter-spacing:2px}
+footer a{color:var(--gold);text-decoration:none}
+@media(max-width:700px){header{flex-direction:column;gap:14px}header a{margin:0 8px}.cover{min-height:550px}.book{margin:35px 12px;padding:30px 24px}}
 </style>
 </head>
-
 <body>
-
 <header>
  <div class="logo">ECHOES OF THE LAST VANGUARD</div>
- <nav>
-  <a href="../grimoires.html">ARCHIVE</a>
-  <a href="../index.html">HOME</a>
- </nav>
+ <nav><a href="../grimoires.html">ARCHIVE</a><a href="../index.html">HOME</a></nav>
 </header>
 
 <section class="cover">
@@ -361,121 +56,87 @@ footer a{
  </div>
 </section>
 
-<section class="section">
- <div class="section-heading">
-  <small>ISSUE ONE</small>
-  <h2>THE BURDEN OF LIFE</h2>
-  <p>She learned how to save lives. Nobody taught her what saving them would take away.</p>
- </div>
+<main class="book">
+ <p class="book-intro">Some people are born knowing exactly what they want to become. Others discover their purpose along the way. Elara always knew hers: to save lives.</p>
 
- <div class="comic-grid">
+ <section class="chapter">
+  <small>CHAPTER I</small>
+  <h2>A Quiet Childhood</h2>
+  <p>Elara was born in Japan, the only child of two loving parents who devoted themselves to raising her.</p>
+  <p>Her childhood was filled with affection, encouragement, and care. If anything, her parents sometimes cared a little too much. They were protective of their daughter and occasionally smothered her with attention, but Elara never doubted how much they loved her. Both of her parents are still alive and well.</p>
+  <p>She was a shy and quiet child. Making friends was difficult, and approaching other children never came naturally. As a result, she often found herself alone, even when she secretly wished it were easier to connect with people.</p>
+  <p>But there was one thing Elara never struggled to understand. She wanted to become a doctor.</p>
+  <p>From a young age, she dreamed of helping others and saving lives. It was a dream that belonged entirely to her, not something chosen for her by her parents. Fortunately, they encouraged her every step of the way.</p>
+  <p>At school, she developed a particular interest in science and biology. Understanding the human body fascinated her, and she dedicated herself to learning as much as she could.</p>
+  <p>Her personality remained quiet, but her ambition never wavered.</p>
+ </section>
 
-  <div class="panel">
-   <div class="panel-art">
-    <div class="panel-number">PANEL 01</div>
-    <h3>The Outbreak</h3>
-    <p>Elara grows up during a devastating outbreak. As settlements collapse around her, she watches people suffer from an illness nobody understands.</p>
-   </div>
-  </div>
+ <section class="chapter">
+  <small>CHAPTER II</small>
+  <h2>A Dream Worth Pursuing</h2>
+  <p>As Elara grew older, her desire to become a doctor only became stronger.</p>
+  <p>She remained shy and reserved, still finding it difficult to approach unfamiliar people. Social situations could be overwhelming, but her studies gave her something she could focus on.</p>
+  <p>Medicine was more than an interest. It was the future she had imagined for herself since childhood.</p>
+  <p>At eighteen, Elara made an important decision. She joined the Vanguard.</p>
+  <p>Rather than pursuing a traditional medical education, she would receive her medical training through the organization. Her parents were excited for her, proud that their daughter was taking the first steps toward the dream she had carried for so many years.</p>
+  <p>Leaving home and entering the Vanguard was a major adjustment. Suddenly, Elara found herself surrounded by people with very different personalities, backgrounds, and experiences. The environment was far more demanding than anything she had known growing up.</p>
+  <p>She wanted to help people, but finding her place among them would take time.</p>
+ </section>
 
-  <div class="panel">
-   <div class="panel-art">
-    <div class="panel-number">PANEL 02</div>
-    <h3>The First Healing</h3>
-    <p>Desperate to save someone close to her, Elara discovers an ancient Grimoire. Its pages reveal a form of magic woven into the living body itself.</p>
-   </div>
-  </div>
+ <section class="chapter">
+  <small>CHAPTER III</small>
+  <h2>Finding Her Place</h2>
+  <p>Elara's early years in the Vanguard were not always easy.</p>
+  <p>Her quiet personality made it difficult to connect with the other members, and she often struggled to feel comfortable around so many different people.</p>
+  <p>One person, however, made a particularly important difference: Garrick.</p>
+  <p>The veteran became the first person in the Vanguard to make Elara feel genuinely welcome. He looked out for her and helped her adjust to her new life. Over time, their relationship developed into something resembling that of a father and daughter.</p>
+  <p>Even as Elara became more experienced, Garrick continued to look out for her.</p>
+  <p>Her medical training progressed, and she began developing the skills she had always dreamed of possessing. She found purpose in caring for others, and the work confirmed that she had made the right decision.</p>
+  <p>Twelve years later, Elara remains dedicated to her profession. She is still naturally shy and quiet, but she has become somewhat more comfortable around the people she serves alongside.</p>
+  <p>She has found a place where she belongs.</p>
+ </section>
 
-  <div class="panel panel-wide">
-   <div class="panel-art">
-    <div class="panel-number">PANEL 03 — THE PRICE OF LIFE</div>
-    <h3>"Take What You Need From Me."</h3>
-    <p>Elara inscribes her first healing spell. The wounded person begins to recover, but the pain and exhaustion move into Elara. She realizes that her magic does not simply erase suffering. It transfers it.</p>
-   </div>
-  </div>
+ <section class="chapter">
+  <small>CHAPTER IV</small>
+  <h2>The Bonds We Keep</h2>
+  <p>As the years passed, Elara gradually developed meaningful relationships within the Vanguard.</p>
+  <p>When Nova joined the organization, the two did not become close immediately. Their friendship developed over time, eventually growing into one of the most important connections in Elara's life. Nova became one of her closest friends, someone she could talk to and trust.</p>
+  <p>Elara also developed a strong bond with Finn. She treats him almost like a son, looking out for him and caring about his well-being. Finn sometimes sees her as a mother figure, even if he does not always express it.</p>
+  <p>Her relationship with Kael is built on mutual respect. She respects him as Commander and appreciates the leadership he provides.</p>
+  <p>Elara also works alongside Seraphina, helping with the biological aspects of her research. Her medical knowledge gives her an important role in their work together.</p>
+  <p>Over the years, Elara has built a small circle of people she trusts. Although she is still reserved, the Vanguard has become more than just an organization to her. It has become a place where she has formed genuine friendships and found people she cares deeply about.</p>
+ </section>
 
-  <div class="panel">
-   <div class="panel-art">
-    <div class="panel-number">PANEL 04</div>
-    <h3>The Living Vein</h3>
-    <p>She studies the Written Arts, learning to guide biological energy, repair damaged tissue and keep people alive when ordinary medicine fails.</p>
-   </div>
-  </div>
+ <section class="chapter">
+  <small>CHAPTER V</small>
+  <h2>The Heart of a Medic</h2>
+  <p>Elara genuinely loves being a doctor. Helping people is not simply an obligation or a position within the Vanguard. It is the dream she has pursued since childhood.</p>
+  <p>Over twelve years of service, she has become highly skilled with Vital Magic. Her abilities allow her to contribute not only as a healer but also as a combatant.</p>
+  <p>Elara does not simply remain behind while others fight. She is willing to stand alongside her teammates when danger arrives.</p>
+  <p>Her quiet nature should never be mistaken for weakness. She is naturally brave, capable of standing her ground when people are in danger, and highly skilled in the use of her magic.</p>
+  <p>But being a doctor also means experiencing loss.</p>
+  <p>Whenever a patient dies, Elara takes it personally. Even when there was nothing more she could have done, she finds herself wondering whether she could have saved them.</p>
+  <p>She does her best to remain composed around others, but every time she loses a patient, she eventually cries in private.</p>
+  <p>Her greatest fear is losing someone she cares about. For Elara, every life matters. And no amount of experience can make that belief any easier to carry.</p>
+ </section>
 
-  <div class="panel">
-   <div class="panel-art">
-    <div class="panel-number">PANEL 05</div>
-    <h3>The Unanswered Question</h3>
-    <p>Elara joins the Vanguard to investigate magical corruption and the strange illnesses spreading through the ruins. Some wounds resist even her strongest spells.</p>
-   </div>
-  </div>
+ <section class="chapter">
+  <small>CHAPTER VI</small>
+  <h2>The Living Vein</h2>
+  <p>Today, Elara is thirty years old and has spent twelve years serving the Vanguard.</p>
+  <p>She remains dedicated to her work, constantly studying and improving her medical knowledge. Even with years of experience behind her, she never considers herself finished learning.</p>
+  <p>Her life is not without its difficulties.</p>
+  <p>Her relationship with Riven is particularly complicated. Despite being shy and quiet, Elara is not someone who will simply accept his arrogance or behavior. The two sometimes clash, and their arguments occasionally become heated enough that Kael has to intervene.</p>
+  <p>Riven's admiration for her does nothing to improve the situation. Elara does not return his feelings, and his attention makes her uncomfortable.</p>
+  <p>Still, these disagreements do not change the person Elara is. She remains compassionate, dedicated, and deeply committed to the people around her.</p>
+  <p>She has a family waiting for her, a friendship with Nova, a father figure in Garrick, and a protective affection for Finn.</p>
+  <p>Above all, she has never abandoned the dream that brought her to the Vanguard in the first place.</p>
+  <p>Elara does not measure her worth by rank, recognition, or authority. She measures it by the lives she can save.</p>
+  <p>And as long as there are people who need her, she will continue to stand beside them.</p>
+ </section>
 
- </div>
-</section>
-
-<section class="section">
- <div class="section-heading">
-  <small>THE WRITTEN ARTS</small>
-  <h2>THE FOUR KNOWN SPELLS</h2>
-  <p>Vital Magic manipulates the energy of living things. Every act of healing demands a sacrifice.</p>
- </div>
-
- <div class="spell-grid">
-
-  <div class="spell">
-   <small>SPELL 01</small>
-   <h3>Mending Touch</h3>
-   <p>Channels Vital Magic through Elara's hands to close wounds, repair damaged tissue and stabilize an injured person.</p>
-  </div>
-
-  <div class="spell">
-   <small>SPELL 02</small>
-   <h3>Blood Thread</h3>
-   <p>Creates delicate strands of magical energy that can bind wounds, connect damaged tissue and detect disturbances in a living body.</p>
-  </div>
-
-  <div class="spell">
-   <small>SPELL 03</small>
-   <h3>Second Pulse</h3>
-   <p>Forces a failing body to produce one more surge of vital energy, temporarily keeping someone alive when their body is close to shutting down.</p>
-  </div>
-
-  <div class="spell">
-   <small>SPELL 04 — FORBIDDEN LIMITS</small>
-   <h3>Life Reversal</h3>
-   <p>A dangerous technique that attempts to reverse catastrophic biological damage. Its true limits remain unknown, and it cannot casually restore the dead.</p>
-  </div>
-
- </div>
-</section>
-
-<section class="section">
- <div class="section-heading">
-  <small>THE CONSEQUENCE</small>
-  <h2>THE PRICE OF VITAL MAGIC</h2>
- </div>
-
- <div class="cost">
-  <h3>EVERY LIFE HAS A COST</h3>
-  <p>Elara cannot create life from nothing. Healing transfers part of the burden to her own body. Severe injuries can leave her with pain, exhaustion, weakness and lasting damage.</p>
-  <p>The more she gives to keep someone alive, the less strength remains for herself. If she tries to reverse death, the consequences may be beyond anything she can survive.</p>
- </div>
-</section>
-
-<section class="section">
- <div class="section-heading">
-  <small>RESTRICTED ARCHIVE</small>
-  <h2>THE CORRUPTION IN THE BLOOD</h2>
- </div>
-
- <div class="secret">
-  <h3>CLASSIFIED INSCRIPTION</h3>
-  <p>Elara's research has uncovered cases where the body appears to heal incorrectly. Wounds close, but something beneath the skin continues to change.</p>
-  <p>Some infected survivors carry traces of an energy that does not behave like ordinary Vital Magic. The Grimoire refuses to identify its source.</p>
-  <div class="quote">"Not everything that lives should be saved."</div>
-  <p>— Unidentified inscription discovered in the restricted pages</p>
- </div>
-</section>
+ <div class="closing">“For every life lost, she remembers. For every life saved, she keeps going.”</div>
+</main>
 
 <footer>
  <p>THE BOOK OF THE LIVING VEIN</p>
@@ -483,6 +144,5 @@ footer a{
  <p><a href="../grimoires.html">RETURN TO THE GRIMOIRE ARCHIVE</a></p>
  <p>ECHOES OF THE LAST VANGUARD</p>
 </footer>
-
 </body>
 </html>
