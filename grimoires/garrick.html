@@ -162,76 +162,42 @@ header a:hover{color:var(--gold)}
  line-height:1.7;
 }
 
-.comic-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:20px;
-}
-
-.panel{
- min-height:300px;
+.book{
+ max-width:940px;
+ margin:70px auto;
+ padding:clamp(28px,6vw,72px);
+ background:linear-gradient(145deg,#2a1a13,#17100d 70%,#0b0908);
+ border:1px solid #754b35;
+ box-shadow:0 18px 55px #0008,inset 0 0 50px #d978420a;
  position:relative;
- overflow:hidden;
- border:5px solid #c9a77e;
- background:#21140f;
- box-shadow:0 8px 25px #0009;
 }
-
-.panel-art{
- min-height:300px;
- display:flex;
- flex-direction:column;
- justify-content:flex-end;
- padding:25px;
- position:relative;
- background:
- radial-gradient(circle at 70% 30%,#bd633855,transparent 30%),
- linear-gradient(145deg,#54301f,#21140f 65%,#080807);
-}
-
-.panel-art:before{
+.book:before{
  content:"";
  position:absolute;
- inset:12px;
+ inset:14px;
  border:1px solid #d8a66d44;
  pointer-events:none;
 }
-
-.panel-number{
- position:absolute;
- top:22px;
- left:24px;
- color:var(--gold);
- font-size:12px;
- letter-spacing:3px;
+.book-intro,.chapter{position:relative;z-index:1}
+.book-intro{
+ text-align:center;
+ padding-bottom:38px;
+ border-bottom:1px solid #754b3566;
+ margin-bottom:42px;
+ color:#d8c6b9;
+ font-size:19px;
+ font-style:italic;
 }
-
-.panel-art h3{
- font-size:28px;
- margin:0 0 10px;
- text-transform:uppercase;
- position:relative;
- text-shadow:2px 2px #000;
+.chapter{
+ margin:0 0 58px;
+ padding:0 0 48px;
+ border-bottom:1px solid #754b3566;
 }
-
-.panel-art p{
- position:relative;
- color:#dddbea;
- line-height:1.6;
- max-width:450px;
- margin:0;
-}
-
-.panel-wide{
- grid-column:span 2;
-}
-
-.panel-wide .panel-art{
- min-height:390px;
- background:
- radial-gradient(ellipse at 50% 40%,#d9784255,transparent 40%),
- linear-gradient(135deg,#46251a,#1b120e 60%,#080807);
-}
+.chapter:last-of-type{border-bottom:0}
+.chapter small{color:var(--gold);letter-spacing:4px;font-size:11px}
+.chapter h2{color:#f0b58c;font-size:clamp(24px,4vw,32px);letter-spacing:2px;margin:12px 0 24px}
+.chapter p{color:#ddd0c7;font-size:17px;line-height:1.95;margin:0 0 18px}
+.chapter p:last-child{margin-bottom:0}
 
 .spell-grid{
  display:grid;
@@ -333,8 +299,8 @@ footer a{
  header{flex-direction:column;gap:14px}
  header a{margin:0 8px}
  .cover{min-height:550px}
- .comic-grid,.spell-grid{grid-template-columns:1fr}
- .panel-wide{grid-column:span 1}
+ .spell-grid{grid-template-columns:1fr}
+ .book{margin:35px 12px;padding:30px 24px}
  .section{padding:55px 16px}
 }
 </style>
@@ -361,22 +327,45 @@ footer a{
  </div>
 </section>
 
-<section class="section">
- <div class="section-heading">
-  <small>ISSUE ONE</small>
-  <h2>THE ASHES REMAIN</h2>
-  <p>A veteran known for his loyalty. A past he never discusses.</p>
- </div>
+<main class="book">
+ <p class="book-intro">A veteran known for his loyalty. A past he never discusses.</p>
 
- <div class="comic-grid">
-  <div class="panel"><div class="panel-art"><div class="panel-number">CHAPTER 01</div><h3>The Veteran</h3><p>Born and raised in Japan, Garrick's life before the Vanguard remains his own. The details are absent from the record, and he has never offered an explanation.</p></div></div>
-  <div class="panel"><div class="panel-art"><div class="panel-number">CHAPTER 02</div><h3>The Years Before</h3><p>Even those who have served beside Garrick for years know little about the person he was before joining the Vanguard. He does not speak of that time.</p></div></div>
-  <div class="panel panel-wide"><div class="panel-art"><div class="panel-number">CHAPTER 03 — THE VANGUARD</div><h3>A Place Among Soldiers</h3><p>Garrick joined the Vanguard at the age recorded in its archives. Since then, his conduct in the field has earned the respect of the soldiers who serve alongside him.</p></div></div>
-  <div class="panel"><div class="panel-art"><div class="panel-number">CHAPTER 04</div><h3>Ashen Magic</h3><p>Garrick commands Ashen Magic through The Book of the Last Ember. Its known inscriptions include Ash Veil, Ember Fang, Cinder Rain, and Ashes of War.</p></div></div>
-  <div class="panel"><div class="panel-art"><div class="panel-number">CHAPTER 05</div><h3>On the Battlefield</h3><p>When the fighting begins, Garrick is loyal to the soldiers beside him. He does not seek recognition. He does what must be done and stands by his comrades.</p></div></div>
-  <div class="panel panel-wide"><div class="panel-art"><div class="panel-number">CHAPTER 06 — THE LAST EMBER</div><h3>A Closed Book</h3><p>Garrick keeps to himself. He is quiet, reserved, and respected, but his past remains beyond reach. Even Kael, his only close friend, does not know the whole of it. Garrick has never spoken about it, and the record ends there.</p></div></div>
- </div>
-</section>
+ <section class="chapter">
+  <small>CHAPTER 01</small>
+  <h2>The Veteran</h2>
+  <p>Born and raised in Japan, Garrick's life before the Vanguard remains his own. The details are absent from the record, and he has never offered an explanation.</p>
+ </section>
+
+ <section class="chapter">
+  <small>CHAPTER 02</small>
+  <h2>The Years Before</h2>
+  <p>Even those who have served beside Garrick for years know little about the person he was before joining the Vanguard. He does not speak of that time.</p>
+ </section>
+
+ <section class="chapter">
+  <small>CHAPTER 03 — THE VANGUARD</small>
+  <h2>A Place Among Soldiers</h2>
+  <p>Garrick joined the Vanguard at the age recorded in its archives. Since then, his conduct in the field has earned the respect of the soldiers who serve alongside him.</p>
+ </section>
+
+ <section class="chapter">
+  <small>CHAPTER 04</small>
+  <h2>Ashen Magic</h2>
+  <p>Garrick commands Ashen Magic through The Book of the Last Ember. Its known inscriptions include Ash Veil, Ember Fang, Cinder Rain, and Ashes of War.</p>
+ </section>
+
+ <section class="chapter">
+  <small>CHAPTER 05</small>
+  <h2>On the Battlefield</h2>
+  <p>When the fighting begins, Garrick is loyal to the soldiers beside him. He does not seek recognition. He does what must be done and stands by his comrades.</p>
+ </section>
+
+ <section class="chapter">
+  <small>CHAPTER 06 — THE LAST EMBER</small>
+  <h2>A Closed Book</h2>
+  <p>Garrick keeps to himself. He is quiet, reserved, and respected, but his past remains beyond reach. Even Kael, his only close friend, does not know the whole of it. Garrick has never spoken about it, and the record ends there.</p>
+ </section>
+</main>
 
 <section class="section">
  <div class="section-heading">
