@@ -165,6 +165,73 @@ section {
     margin: 25px auto;
 }
 
+.universe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap: 24px;
+}
+
+.universe-card {
+    position: relative;
+    min-height: 245px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 30px;
+    overflow: hidden;
+    border: 1px solid #432631;
+    border-radius: 8px;
+    background: linear-gradient(145deg,#21131b,#101015);
+    transition: .3s;
+}
+
+.universe-card:hover {
+    transform: translateY(-5px);
+    border-color: #a84c62;
+}
+
+.universe-card h3 {
+    color: #e5b1bb;
+    font-size: 22px;
+    letter-spacing: 1px;
+    margin: 8px 0;
+}
+
+.universe-card p {
+    color: #aaa;
+    font-size: 14px;
+    max-width: 440px;
+}
+
+.universe-number {
+    color: #c46b7e;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.universe-status {
+    display: inline-block;
+    align-self: flex-start;
+    margin-top: 20px;
+    padding: 6px 11px;
+    border: 1px solid #754052;
+    color: #e4a3b0;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.universe-card.coming-soon {
+    background:
+        radial-gradient(ellipse at 80% 15%,rgba(110,35,58,.22),transparent 55%),
+        linear-gradient(145deg,#171018,#0c0b11);
+    border-color: #392431;
+}
+
+.universe-card.coming-soon .universe-status {
+    border-color: #59404c;
+    color: #b98b9a;
+}
+
 .world-grid,
 .character-grid,
 .music-grid {
@@ -332,6 +399,7 @@ footer {
 <nav>
     <div class="logo">ECHOES OF THE LAST VANGUARD</div>
     <div>
+        <a href="#universes">UNIVERSES</a>
         <a href="#characters">CHARACTERS</a>
         <a href="grimoires.html">LIBRARY</a>
         <a href="vanguard-chronicles.html">THE VANGUARD CHRONICLES</a>
@@ -356,6 +424,33 @@ footer {
 </header>
 
 <main>
+
+<section id="universes">
+    <div class="container">
+        <div class="section-heading">
+            <small>ONE CREATIVE WORLD. MULTIPLE REALITIES.</small>
+            <h2>EXPLORE THE UNIVERSES</h2>
+            <div class="divider"></div>
+            <p>Choose a world and discover the stories within it.</p>
+        </div>
+
+        <div class="universe-grid">
+            <div class="universe-card">
+                <div class="universe-number">UNIVERSE 01</div>
+                <h3>ECHOES OF THE LAST VANGUARD</h3>
+                <p>Enter the world of the Vanguard, explore its characters, discover the Grimoires and follow the stories that began after the Collapse.</p>
+                <a class="hero-button" href="#characters">EXPLORE UNIVERSE 01</a>
+            </div>
+
+            <div class="universe-card coming-soon">
+                <div class="universe-number">UNIVERSE 02</div>
+                <h3>THE ANTAGONISTS</h3>
+                <p>A separate universe of powerful villains, rival forces and major bosses. Its stories will be revealed in the future.</p>
+                <span class="universe-status">COMING SOON</span>
+            </div>
+        </div>
+    </div>
+</section>
 
 <section id="story">
     <div class="container">
