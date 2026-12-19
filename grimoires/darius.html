@@ -1,505 +1,129 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/png" href="../images/characters/favicon.png.png">
-<title>The Book of Tides and Flames | Echoes of the Last Vanguard</title>
-
+<title>The Book Behind the Mirror | Echoes of the Last Vanguard</title>
 <style>
 *{box-sizing:border-box}
-
-:root{
- --gold:#d9b56d;
- --blue:#62bce8;
- --dark:#080b12;
- --panel:#151b28;
- --red:#b94c35;
-}
-
-body{
- margin:0;
- background:#080b12;
- color:#eeeaf5;
- font-family:Georgia,'Times New Roman',serif;
-}
-
-header{
- padding:18px 6%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- border-bottom:1px solid #394b60;
- background:#0d1420;
- position:sticky;
- top:0;
- z-index:10;
-}
-
-.logo{
- color:var(--gold);
- letter-spacing:3px;
- font-size:13px;
- font-weight:bold;
-}
-
-header a{
- color:#c9c5d8;
- text-decoration:none;
- font-size:12px;
- letter-spacing:2px;
- margin-left:20px;
-}
-
-header a:hover{color:var(--gold)}
-
-.cover{
- min-height:690px;
- padding:90px 20px;
- display:flex;
- align-items:center;
- justify-content:center;
- text-align:center;
- position:relative;
- overflow:hidden;
- background:
- radial-gradient(ellipse at 25% 40%,#a63c2355,transparent 35%),
- radial-gradient(ellipse at 75% 60%,#247db055,transparent 40%),
- linear-gradient(135deg,#172437,#0a0d18 70%);
- border-bottom:5px solid var(--gold);
-}
-
-.cover:before{
- content:"";
- position:absolute;
- width:500px;
- height:500px;
- border:1px solid #d9b56d55;
- border-radius:50%;
- box-shadow:0 0 80px #62bce833,inset 0 0 80px #d9b56d22;
-}
-
-.cover:after{
- content:"";
- position:absolute;
- width:350px;
- height:350px;
- border:1px solid #62bce844;
- transform:rotate(45deg);
-}
-
-.cover-content{
- position:relative;
- z-index:2;
- max-width:800px;
-}
-
-.cover-symbol{
- font-size:100px;
- color:#e3c88b;
- text-shadow:0 0 25px #62bce8,0 0 75px #b94c35;
- margin-bottom:20px;
-}
-
-.cover-kicker{
- color:var(--gold);
- letter-spacing:7px;
- font-size:12px;
-}
-
-.cover h1{
- font-size:clamp(42px,8vw,82px);
- line-height:1;
- text-transform:uppercase;
- letter-spacing:4px;
- margin:22px 0;
- text-shadow:4px 4px #080b12;
-}
-
-.cover h2{
- color:#9bd6ee;
- font-size:22px;
- font-weight:normal;
- font-style:italic;
-}
-
-.cover-line{
- width:120px;
- height:2px;
- background:var(--gold);
- margin:30px auto;
-}
-
-.cover p{
- color:#c4c2d1;
- letter-spacing:3px;
- font-size:12px;
-}
-
-.section{
- max-width:1100px;
- margin:auto;
- padding:75px 22px;
-}
-
-.section-heading{
- text-align:center;
- margin-bottom:45px;
-}
-
-.section-heading small{
- color:var(--gold);
- letter-spacing:5px;
-}
-
-.section-heading h2{
- font-size:35px;
- letter-spacing:3px;
- margin:12px 0;
-}
-
-.section-heading p{
- color:#aaa9ba;
- line-height:1.7;
-}
-
-.comic-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:20px;
-}
-
-.panel{
- min-height:300px;
- position:relative;
- overflow:hidden;
- border:5px solid #a6b4c8;
- background:#151b28;
- box-shadow:0 8px 25px #0009;
-}
-
-.panel-art{
- min-height:300px;
- display:flex;
- flex-direction:column;
- justify-content:flex-end;
- padding:25px;
- position:relative;
- background:
- radial-gradient(circle at 70% 30%,#62bce855,transparent 30%),
- linear-gradient(145deg,#263b50,#151b28 65%,#080b12);
-}
-
-.panel-art:before{
- content:"";
- position:absolute;
- inset:12px;
- border:1px solid #d9b56d44;
- pointer-events:none;
-}
-
-.panel-number{
- position:absolute;
- top:22px;
- left:24px;
- color:var(--gold);
- font-size:12px;
- letter-spacing:3px;
-}
-
-.panel-art h3{
- font-size:28px;
- margin:0 0 10px;
- text-transform:uppercase;
- position:relative;
- text-shadow:2px 2px #000;
-}
-
-.panel-art p{
- position:relative;
- color:#dddbea;
- line-height:1.6;
- max-width:450px;
- margin:0;
-}
-
-.panel-wide{
- grid-column:span 2;
-}
-
-.panel-wide .panel-art{
- min-height:390px;
- background:
- radial-gradient(ellipse at 30% 40%,#b94c3555,transparent 35%),
- radial-gradient(ellipse at 70% 60%,#62bce855,transparent 40%),
- linear-gradient(135deg,#263b50,#111a29 60%,#080b12);
-}
-
-.spell-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:16px;
-}
-
-.spell{
- padding:25px;
- background:linear-gradient(145deg,#202b3c,#100f18);
- border:1px solid #52677c;
- position:relative;
-}
-
-.spell:before{
- content:"";
- position:absolute;
- top:0;
- left:0;
- width:4px;
- height:100%;
- background:var(--blue);
-}
-
-.spell small{
- color:var(--gold);
- letter-spacing:3px;
-}
-
-.spell h3{
- font-size:23px;
- margin:12px 0;
- color:#9bd6ee;
-}
-
-.spell p{
- color:#bcbacb;
- line-height:1.7;
-}
-
-.cost{
- padding:35px;
- border:1px solid #8c6740;
- background:linear-gradient(135deg,#30251d,#111622);
- text-align:center;
-}
-
-.cost h3{
- color:#e0bd7a;
- letter-spacing:3px;
-}
-
-.cost p{
- max-width:700px;
- margin:15px auto;
- line-height:1.8;
- color:#d0c2cb;
-}
-
-.secret{
- padding:40px;
- background:#141923;
- border:1px dashed #9d875f;
- text-align:center;
-}
-
-.secret h3{
- color:#e0bd7a;
- letter-spacing:4px;
-}
-
-.secret p{
- color:#b9b2c9;
- line-height:1.8;
-}
-
-.quote{
- font-size:24px;
- font-style:italic;
- color:#9bd6ee;
- line-height:1.6;
-}
-
-footer{
- text-align:center;
- padding:45px 20px;
- border-top:1px solid #394b60;
- color:#858397;
- font-size:12px;
- letter-spacing:2px;
-}
-
-footer a{
- color:var(--gold);
- text-decoration:none;
-}
-
-@media(max-width:700px){
- header{flex-direction:column;gap:14px}
- header a{margin:0 8px}
- .cover{min-height:550px}
- .comic-grid,.spell-grid{grid-template-columns:1fr}
- .panel-wide{grid-column:span 1}
- .section{padding:55px 16px}
-}
+:root{--gold:#b9d9df;--rose:#8bd6e2;--dark:#080e13;--panel:#111b22;--red:#397b8b}
+body{margin:0;background:var(--dark);color:#eeeaf5;font-family:Georgia,'Times New Roman',serif;line-height:1.85}
+header{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #344d59;background:#090f14;position:sticky;top:0;z-index:10}
+.logo{color:var(--gold);letter-spacing:3px;font:bold 13px Arial,sans-serif}
+header a{color:#c9d8df;text-decoration:none;font:12px Arial,sans-serif;letter-spacing:2px;margin-left:20px}
+header a:hover{color:var(--rose)}
+.cover{min-height:min(780px,calc(100vh - 65px));padding:80px 20px;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 25% 35%,#28788a66,transparent 38%),radial-gradient(ellipse at 75% 65%,#253e6a66,transparent 42%),linear-gradient(135deg,#172b38,#0b121b 70%);border-bottom:5px solid var(--red)}
+.cover:before{content:"";position:absolute;width:480px;height:480px;border:1px solid #b9d9df44;border-radius:50%;box-shadow:0 0 90px #62bce822,inset 0 0 70px #62bce811}
+.cover:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #8bd6e233;transform:rotate(45deg)}
+.cover-content{position:relative;z-index:2;max-width:800px}
+.cover-symbol{font-size:90px;color:#a9e8ef;text-shadow:0 0 25px #62bce8,0 0 75px #397b8b;margin-bottom:18px}
+.cover-kicker{color:var(--gold);letter-spacing:6px;font:12px Arial,sans-serif}
+.cover h1{font:bold clamp(40px,8vw,76px)/1.05 Arial,sans-serif;text-transform:uppercase;letter-spacing:3px;margin:22px 0;text-shadow:4px 4px #080b12}
+.cover h2{color:#b5e4ee;font-size:21px;font-weight:normal;font-style:italic}
+.cover-line{width:120px;height:2px;background:var(--red);margin:28px auto}
+.cover p{color:#c4d2d9;letter-spacing:3px;font:12px Arial,sans-serif}
+.book{max-width:940px;margin:70px auto;padding:clamp(28px,6vw,72px);background:linear-gradient(145deg,#172832,#101820 70%,#080e13);border:1px solid #496d78;box-shadow:0 18px 55px #0008,inset 0 0 50px #75cba00a;position:relative}
+.book:before{content:"";position:absolute;inset:14px;border:1px solid #b9d9df44;pointer-events:none}
+.book-intro,.chapter{position:relative;z-index:1}
+.book-intro{text-align:center;padding-bottom:38px;border-bottom:1px solid #62bce855;margin-bottom:42px;color:#d5e5e9;font-size:19px;font-style:italic}
+.chapter{margin:0 0 58px;padding:0 0 48px;border-bottom:1px solid #496d7866}
+.chapter:last-of-type{border-bottom:0}
+.chapter small{color:var(--gold);letter-spacing:4px;font-size:11px}
+.chapter h2{color:#9edce8;font-size:clamp(24px,4vw,32px);letter-spacing:2px;margin:12px 0 24px}
+.chapter p{color:#c8d6dc;font-size:17px;line-height:1.95;margin:0 0 18px}
+.chapter p:last-child{margin-bottom:0}
+.closing{padding:45px 25px;text-align:center;color:#a9e6f0;font-size:24px;font-style:italic;line-height:1.6;border-top:1px solid #344d59;margin-top:42px}
+footer{text-align:center;padding:42px 20px;border-top:1px solid #344d59;color:#858f97;font:12px Arial,sans-serif;letter-spacing:2px}
+footer a{color:var(--gold);text-decoration:none}
+@media(max-width:700px){header{flex-direction:column;gap:14px}header a{margin:0 8px}.cover{min-height:550px}.book{margin:35px 12px;padding:30px 24px}}
 </style>
 </head>
-
 <body>
-
 <header>
  <div class="logo">ECHOES OF THE LAST VANGUARD</div>
- <nav>
-  <a href="../grimoires.html">ARCHIVE</a>
-  <a href="../index.html">HOME</a>
- </nav>
+ <nav><a href="../grimoires.html">ARCHIVE</a><a href="../index.html">HOME</a></nav>
 </header>
 
 <section class="cover">
  <div class="cover-content">
-  <div class="cover-symbol">🔥 🌊</div>
+  <div class="cover-symbol">◈</div>
   <div class="cover-kicker">THE WRITTEN ARTS • GRIMOIRE NO. 009</div>
-  <h1>The Book of<br>Tides and Flames</h1>
+  <h1>The Book<br>Behind the Mirror</h1>
   <div class="cover-line"></div>
-  <h2>The Grimoire of Elemental Magic</h2>
+  <h2>The Grimoire of Veil Magic</h2>
   <p>BOUND TO ITS BEARER: DARIUS</p>
  </div>
 </section>
 
-<section class="section">
- <div class="section-heading">
-  <small>ISSUE ONE</small>
-  <h2>MASTER OF THE FOUR ELEMENTS</h2>
-  <p>Fire destroys. Water transforms. Earth endures. Air carries the power of both.</p>
- </div>
+<main class="book">
+ <p class="book-intro">Some people search for answers because they fear what they might find. Darius searches because an unanswered question is simply something he has not finished investigating.</p>
 
- <div class="comic-grid">
+ <section class="chapter">
+  <small>CHAPTER I</small>
+  <h2>A Childhood in South Africa</h2>
+  <p>Darius was born and raised in South Africa. His childhood was difficult, and much of the responsibility for raising him fell to his older siblings. They were close as a family, and the bond between them became one of the most important parts of his early life.</p>
+  <p>His father was a mafia boss. Darius loved him, but he did not approve of the criminal life his father had chosen. That distinction was never simple for him: he could care deeply about his father while knowing that the things he was doing were wrong.</p>
+  <p>Eventually, his father was sent to prison and received the death penalty. Darius was able to see and speak with him before the sentence was carried out. He witnessed his father's execution by firing squad.</p>
+  <p>It was a painful chapter in his life, but it did not separate him from the people who had raised him. After his father's death, Darius and his older siblings became even closer.</p>
+ </section>
 
-  <div class="panel">
-   <div class="panel-art">
-    <div class="panel-number">PANEL 01</div>
-    <h3>The Elemental Wizard</h3>
-    <p>Darius possessed an unusual connection to the natural world. Where others studied a single element, he sought to understand the forces that shaped everything around him.</p>
-   </div>
-  </div>
+ <section class="chapter">
+  <small>CHAPTER II</small>
+  <h2>A Different Path</h2>
+  <p>Darius knew from an early age that he wanted a life far removed from the criminal world his father had been part of. Loving his father did not mean wanting to follow in his footsteps. He wanted to make his own choices and build a future around something different.</p>
+  <p>As a child, he was curious about mysteries and the things people kept hidden. He enjoyed trying to work out what had happened, looking for clues, and finding answers to questions that others might leave alone.</p>
+  <p>That curiosity eventually became a direction for his education. Darius studied criminal investigation, developing an interest in the process of examining evidence and uncovering the truth.</p>
+  <p>He did not choose that path to continue his father's legacy. He chose it because he wanted to understand wrongdoing and investigate the events behind it.</p>
+ </section>
 
-  <div class="panel">
-   <div class="panel-art">
-    <div class="panel-number">PANEL 02</div>
-    <h3>Fire and Water</h3>
-    <p>His earliest mastery came through two opposing forces. He learned to command burning flames and rushing water, discovering that opposing elements could exist within the same bearer.</p>
-   </div>
-  </div>
+ <section class="chapter">
+  <small>CHAPTER III</small>
+  <h2>The Call of the Collapse</h2>
+  <p>When the Collapse changed the world, Darius found a new purpose for the skills he had studied. He joined the Vanguard to investigate the Collapse and seek answers about the event that had reshaped so much of humanity's existence.</p>
+  <p>Investigation suited him. Darius preferred to work alone, not because he found it difficult to trust people, but because he simply liked handling an investigation independently. He could focus on the details and follow a line of inquiry in his own way.</p>
+  <p>At nineteen, Darius deliberately set out to discover whether he could unlock magical abilities. His curiosity had been sparked by watching anime. Rather than treating magic as something beyond his reach, he wanted to find out if he could learn it for himself.</p>
+  <p>That deliberate pursuit led him to discover Veil Magic at the age of nineteen. He did not make magic the centre of his identity. To Darius, it became another tool—something useful that could support his work when an investigation called for it.</p>
+ </section>
 
-  <div class="panel panel-wide">
-   <div class="panel-art">
-    <div class="panel-number">PANEL 03 — THE DISCOVERY</div>
-    <h3>The Book of Tides and Flames</h3>
-    <p>An ancient Grimoire revealed a truth Darius had never imagined. Fire and water were only the beginning. Its inscriptions described two further elements waiting to be awakened: earth and air.</p>
-   </div>
-  </div>
+ <section class="chapter">
+  <small>CHAPTER IV</small>
+  <h2>The Man Behind the Investigator</h2>
+  <p>Although Darius prefers to investigate alone, that does not make him withdrawn or difficult to approach. Away from an investigation, he is talkative and outgoing. He has a good sense of humour and enjoys spending time with people he knows.</p>
+  <p>He is close friends with Kael, Nova, Matt, and Seraphina. Those friendships are an important part of his life within the Vanguard, and they know a side of him that is quite different from the focused investigator at work.</p>
+  <p>When he is off duty, Darius enjoys drinking beer and relaxing. He does not spend every moment thinking about his next case. He knows how to switch off, have a conversation, and enjoy himself.</p>
+  <p>Riven, however, has a particular talent for getting on his nerves. Darius finds Riven's attitude irritating and is more than happy to wind him up deliberately. Riven's reactions only make the teasing more entertaining for Darius.</p>
+  <p>Darius claims that he is afraid of nothing. Whether discussing a difficult assignment or joking with his friends, he carries himself with confidence and a sense of humour.</p>
+ </section>
 
-  <div class="panel">
-   <div class="panel-art">
-    <div class="panel-number">PANEL 04</div>
-    <h3>Earth and Air</h3>
-    <p>Through relentless study, Darius unlocked the ability to shape stone, command the wind, and manipulate the forces that surround every living thing.</p>
-   </div>
-  </div>
+ <section class="chapter">
+  <small>CHAPTER V</small>
+  <h2>The Middle Eastern Deployment</h2>
+  <p>One of the defining achievements of Darius's Vanguard career came through a deployment to a Vanguard base in the Middle East. The exact location has not been established, but the assignment would become one of the most significant investigations he had undertaken.</p>
+  <p>Darius was sent to investigate a series of murders. It was the kind of case that demanded patience, careful examination, and the determination to keep looking until the person responsible was identified.</p>
+  <p>He succeeded in solving the case and identifying the killer. But the conclusion brought no explanation for the crimes. The killer died by suicide, leaving Darius without an answer to the question of why the murders had been committed.</p>
+  <p>He had uncovered who was responsible, but the motive remained unknown. For an investigator driven by curiosity and the need to understand, it was an ending that left an important part of the case unresolved.</p>
+  <p>Even so, the deployment stands as Darius's greatest achievement. He had completed a difficult investigation and delivered an answer to the most immediate question, even though the reason behind the killings remained beyond his reach.</p>
+ </section>
 
-  <div class="panel">
-   <div class="panel-art">
-    <div class="panel-number">PANEL 05</div>
-    <h3>Four Become One</h3>
-    <p>Now capable of wielding all four elements, Darius continues to explore the boundaries of his power. But mastering four forces is not the same as controlling them.</p>
-   </div>
-  </div>
+ <section class="chapter">
+  <small>CHAPTER VI</small>
+  <h2>The Book Behind the Mirror</h2>
+  <p>Darius serves the Vanguard as its Intelligence Officer. His background in criminal investigation, his natural curiosity, and his determination to uncover the truth all feed into the work he chose to pursue.</p>
+  <p>He remains someone who prefers to work independently, but he is far from a loner. His friendships with Kael, Nova, Matt, and Seraphina give him people to share a laugh with when the work is done. And if Riven happens to be nearby, Darius can usually find an opportunity to get under his skin.</p>
+  <p>Veil Magic remains a tool in his hands rather than an obsession. Darius is curious about what it can do, but his purpose within the Vanguard is investigation: examining what happened, following the evidence, and searching for what has been concealed.</p>
+  <p>His father's choices showed him a path he never wanted to take. His siblings helped him through the loss that followed. His studies gave his curiosity direction, and the Collapse gave him a cause to investigate.</p>
+  <p>Darius has no shortage of questions. Some cases may leave him without every answer, but that has never been a reason for him to stop searching.</p>
+ </section>
 
- </div>
-</section>
-
-<section class="section">
- <div class="section-heading">
-  <small>THE WRITTEN ARTS</small>
-  <h2>THE FOUR ELEMENTAL SPELLS</h2>
-  <p>Each element has its own nature. Darius must understand all four to command them.</p>
- </div>
-
- <div class="spell-grid">
-
-  <div class="spell">
-   <small>FIRE — SPELL 01</small>
-   <h3>Inferno Crown</h3>
-   <p>Summons a powerful ring of flames that Darius can shape, direct, and unleash against anything within its reach.</p>
-  </div>
-
-  <div class="spell">
-   <small>WATER — SPELL 02</small>
-   <h3>Tidal Wrath</h3>
-   <p>Commands a tremendous surge of water, capable of sweeping obstacles aside and overwhelming approaching threats.</p>
-  </div>
-
-  <div class="spell">
-   <small>EARTH — SPELL 03</small>
-   <h3>Titan's Grasp</h3>
-   <p>Raises stone and earth from the ground, forming barriers, crushing restraints, and powerful defensive structures.</p>
-  </div>
-
-  <div class="spell">
-   <small>AIR — SPELL 04</small>
-   <h3>Heaven's Tempest</h3>
-   <p>Manipulates wind and atmospheric pressure to create violent gusts, deflect incoming attacks, and control the battlefield.</p>
-  </div>
-
- </div>
-</section>
-
-<section class="section">
- <div class="section-heading">
-  <small>THE ULTIMATE INSCRIPTION</small>
-  <h2>THE FOURFOLD CATACLYSM</h2>
- </div>
-
- <div class="cost">
-  <h3>ALL ELEMENTS. ONE WILL.</h3>
-  <p>Darius combines fire, water, earth, and air into a single overwhelming elemental force. Flames surge through spiraling winds as water and stone collide in a devastating display of natural power.</p>
-  <p>The inscription is extremely demanding. Maintaining all four elements at once pushes Darius beyond his normal limits.</p>
- </div>
-</section>
-
-<section class="section">
- <div class="section-heading">
-  <small>THE CONSEQUENCE</small>
-  <h2>THE PRICE OF ELEMENTAL MAGIC</h2>
- </div>
-
- <div class="cost">
-  <h3>EVEN NATURE HAS ITS LIMITS</h3>
-  <p>Each element places a different strain on Darius. Fire drains his stamina, water demands concentration, earth weighs heavily on his body, and air places enormous pressure on his breathing and balance.</p>
-  <p>Combining all four magnifies those effects. If his concentration breaks, the elements can turn against him. The greater the power he commands, the greater the danger of losing control.</p>
- </div>
-</section>
-
-<section class="section">
- <div class="section-heading">
-  <small>RESTRICTED ARCHIVE</small>
-  <h2>THE FIFTH INSCRIPTION</h2>
- </div>
-
- <div class="secret">
-  <h3>CLASSIFIED INSCRIPTION</h3>
-  <p>Deep within the final pages of the Grimoire lies a symbol that does not correspond to fire, water, earth, or air.</p>
-  <p>Darius has attempted to decipher it, but the writing refuses to remain still. Every translation produces a different result.</p>
-  <p>No previous bearer has left a record explaining what the symbol means.</p>
-  <div class="quote">"Four elements shape the world. Something else shaped them."</div>
-  <p>— Unidentified inscription within the Grimoire</p>
- </div>
-</section>
+ <div class="closing">“The truth does not always reveal itself. Sometimes, you have to look behind the mirror.”</div>
+</main>
 
 <footer>
- <p>THE BOOK OF TIDES AND FLAMES</p>
+ <p>THE BOOK BEHIND THE MIRROR</p>
  <p>AN ARCHIVE OF THE WRITTEN ARTS</p>
  <p><a href="../grimoires.html">RETURN TO THE GRIMOIRE ARCHIVE</a></p>
  <p>ECHOES OF THE LAST VANGUARD</p>
 </footer>
-
 </body>
 </html>
