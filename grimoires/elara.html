@@ -13,9 +13,9 @@ header{padding:18px 6%;display:flex;justify-content:space-between;align-items:ce
 .logo{color:var(--gold);letter-spacing:3px;font:bold 13px Arial,sans-serif}
 header a{color:#c9d8ce;text-decoration:none;font:12px Arial,sans-serif;letter-spacing:2px;margin-left:20px}
 header a:hover{color:var(--rose)}
-.cover{min-height:590px;padding:80px 20px;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#244b38 0%,#12251b 35%,#080e0c 75%);border-bottom:5px solid var(--red)}
-.cover:before{content:"";position:absolute;width:440px;height:440px;border:1px solid #75cba055;border-radius:50%;box-shadow:0 0 80px #4aa87833,inset 0 0 80px #4aa87822}
-.cover:after{content:"";position:absolute;width:310px;height:310px;border:1px solid #b9d8c544;transform:rotate(45deg)}
+.cover{min-height: min(780px, calc(100vh - 65px));padding:80px 20px;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;background:linear-gradient(rgba(8,14,12,.28),rgba(8,14,12,.38)),url("../images/elara-grimoire-cover.png.png") center center/cover no-repeat;border-bottom:5px solid var(--red)}
+.cover:before{content:none}
+.cover:after{content:none}
 .cover-content{position:relative;z-index:2;max-width:800px}
 .cover-symbol{font-size:90px;color:#a9f0c7;text-shadow:0 0 25px #75cba0,0 0 75px #397d5c;margin-bottom:18px}
 .cover-kicker{color:var(--gold);letter-spacing:6px;font:12px Arial,sans-serif}
