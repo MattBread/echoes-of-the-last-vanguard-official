@@ -1,218 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" href="../images/characters/favicon.png.png">
-  <title>Elara | Echoes of the Last Vanguard</title>
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: #09110f;
-      color: #edf4ef;
-      font-family: Arial, sans-serif;
-      line-height: 1.7;
-    }
-
-    header {
-      padding: 22px 8%;
-      background: #101b18;
-      border-bottom: 1px solid #426d59;
-    }
-
-    header a {
-      color: #b5e5ca;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    main {
-      width: min(1000px, 90%);
-      margin: 55px auto;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 45px 20px;
-      background: linear-gradient(rgba(9,9,13,.20),rgba(9,9,13,.30)),url('../images/elara-profile-background.png.png') center/cover no-repeat;
-      border: 1px solid #426d59;
-      border-radius: 16px;
-    }
-
-    .portrait {
-      width: 190px;
-      height: 230px;
-      margin: 0 auto 22px;
-      border: 2px solid #9bd5b3;
-      border-radius: 12px;
-      background: #14221c;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #b5e5ca;
-      padding: 20px;
-      text-align: center;
-    }
-
-    h1 {
-      color: #bcebd0;
-      font-size: 48px;
-      margin: 5px 0;
-    }
-
-    .subtitle {
-      color: #a5d7ba;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-    }
-.stats {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 28px;
-  margin-top: 25px;
-}
-
-.stat {
-  color: #aaa;
-  font-size: 12px;
-  text-align: center;
-}
-
-.stat strong {
-  display: block;
-  color: #b9d4ef;
-  font-size: 18px;
-}
-    section {
-      margin-top: 30px;
-      padding: 25px;
-      background: #121b17;
-      border: 1px solid #304b3d;
-      border-radius: 12px;
-    }
-
-    h2 { color: #b5e5ca; margin-top: 0; }
-    ul { padding-left: 22px; }
-
-    .quote {
-      color: #b5e5ca;
-      font-style: italic;
-      font-size: 19px;
-      text-align: center;
-    }
-
-    footer {
-      text-align: center;
-      padding: 30px;
-      color: #87988e;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="../images/characters/favicon.png.png">
+<title>Elara | Echoes of the Last Vanguard</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#09090d;color:#eee;font-family:Arial,sans-serif;line-height:1.7;min-height:100vh}
+header{text-align:center;padding:30px 15px;background:#111117;border-bottom:1px solid #426d59}
+header a{color:#e3a1b0;text-decoration:none;font-size:13px}
+header h1{color:#e9c2ca;letter-spacing:4px;font-size:clamp(22px,5vw,36px);margin:18px 0 5px}
+header p{color:#a77a84;letter-spacing:3px;font-size:11px}
+.container{max-width:1100px;margin:auto;padding:35px 20px}
+.hero{text-align:center;min-height:560px;padding:55px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(rgba(9,9,13,.12),rgba(9,9,13,.28)),url('../images/elara-profile-background.png.png') center/cover no-repeat;border:1px solid #426d59;border-radius:12px}
+.portrait{width:190px;height:230px;margin:0 auto 22px;border:2px solid #426d59;border-radius:95px 95px 20px 20px;object-fit:cover;box-shadow:0 12px 35px #0008}
+.hero h1{font-size:40px;color:#f0c5ce}
+.subtitle{color:#d17b91;letter-spacing:4px;font-size:13px}
+.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:28px;margin-top:25px}
+.stat{color:#aaa;font-size:12px;min-width:90px}
+.stat strong{display:block;color:#e7b1bd;font-size:18px}
+.grimoire-link{display:inline-block;margin-top:38px;padding:14px 25px;border:1px solid #426d59;border-radius:4px;background:linear-gradient(135deg,#28121cdd,#111117ee);color:#f0c5ce;text-decoration:none;letter-spacing:2px;font-size:12px;transition:background .2s,transform .2s}
+.grimoire-link:hover{background:#512337;transform:translateY(-2px)}
+footer{text-align:center;padding:30px;border-top:1px solid #39212c;color:#888;font-size:13px}
+footer a{color:#d99baa;text-decoration:none}
+@media(max-width:700px){.hero{min-height:520px;padding:40px 16px}.stats{gap:20px}.hero h1{font-size:34px}}
+</style>
 </head>
 <body>
-
-  <header>
-    <a href="../index.html">← BACK TO THE OFFICIAL WEBSITE</a>
-  </header>
-
-  <main>
-    <div class="hero">
-      <img class="portrait" src="../images/characters/elara.png.png" alt="Elara - The Medic" style="object-fit:cover; padding:0;">
-      <h1>Elara</h1>
-      <div class="subtitle">Medic · Vanguard</div>
-      <div class="stats">   <div class="stat"><strong>30</strong>AGE</div>   <div class="stat"><strong>168 cm</strong>HEIGHT</div>   <div class="stat"><strong>57 kg</strong>WEIGHT</div>   <div class="stat"><strong>Vital Magic</strong>MAGIC TYPE</div> </div>
-    </div>
-
-    <section>
-      <h2>Character Overview</h2>
-      <p>
-        Elara is the team's medic, a highly intelligent and compassionate
-        woman who has dedicated her life to understanding the human body
-        and the strange forces that threaten it.
-      </p>
-      <p>
-        She is determined to save lives, even when the odds are against her.
-        Her medical knowledge and magical abilities make her essential to
-        the team's survival.
-      </p>
-    </section>
-
-    <section>
-      <h2>Personality</h2>
-      <p>
-        Intelligent, caring and occasionally sarcastic, Elara balances
-        compassion with a practical understanding of danger. She can be
-        warm and reassuring, but she has little patience for reckless
-        decisions that put lives at risk.
-      </p>
-      <p>
-        She carries the emotional weight of every person she has been
-        unable to save, even when she refuses to show it.
-      </p>
-    </section>
-
-    <section>
-      <h2>Magic: Vital Magic</h2>
-      <p>
-        Vital Magic manipulates biological energy and the body's natural
-        processes. Elara uses it to heal injuries, stabilise patients
-        and influence living systems.
-      </p>
-      <p><strong>Grimoire:</strong> The Book of the Living Vein</p>
-
-      <h3>Known Abilities</h3>
-      <ul>
-        <li><strong>Mending Touch:</strong> Accelerates the healing of injuries.</li>
-        <li><strong>Blood Thread:</strong> Manipulates blood flow for medical or defensive purposes.</li>
-        <li><strong>Second Pulse:</strong> Restores vital activity in a critically weakened patient.</li>
-        <li><strong>Life Reversal:</strong> A dangerous advanced technique that can reverse severe biological damage.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>The Cost of Vital Magic</h2>
-      <p>
-        Healing is never free. Elara absorbs part of the physical burden
-        of the injuries she treats. Serious wounds can leave her exhausted
-        or injured herself.
-      </p>
-      <p>
-        Vital Magic cannot casually bring the dead back to life. Even
-        Elara's greatest techniques have strict limits.
-      </p>
-    </section>
-
-    <section>
-      <h2>The Unanswered Prayer</h2>
-      <p>
-        Elara grew up during an outbreak that devastated her settlement.
-        She watched people die from a supernatural sickness that nobody
-        understood and nobody knew how to treat.
-      </p>
-      <p>
-        She devoted herself to medicine and Vital Magic so that others
-        would not have to suffer the same fate.
-      </p>
-      <p>
-        Behind the scenes, Elara is researching a way to reverse magical
-        corruption. Some of her earlier experiments have ended in tragedy,
-        but she has not abandoned the search.
-      </p>
-    </section>
-
-    <section>
-      <p class="quote">
-        "I can't promise everyone will survive. But I can promise I won't
-        stop trying."
-      </p>
-    </section>
-  </main>
-
-  <footer>
-    Echoes of the Last Vanguard · Official Character Archive
-  </footer>
-
+<header>
+<a href="../index.html">← BACK TO THE SERIES</a>
+<h1>ECHOES OF THE LAST VANGUARD</h1>
+<p>CHARACTER ARCHIVES</p>
+</header>
+<main class="container">
+<section class="hero">
+<img class="portrait" src="../images/characters/elara.png.png" alt="Elara - The Medic">
+<h1>Elara</h1>
+<div class="subtitle">Medic · Vanguard</div>
+<div class="stats">   <div class="stat"><strong>30</strong>AGE</div>   <div class="stat"><strong>168 cm</strong>HEIGHT</div>   <div class="stat"><strong>57 kg</strong>WEIGHT</div>   <div class="stat"><strong>Vital Magic</strong>MAGIC TYPE</div>
+<a class="grimoire-link" href="../grimoires/elara.html">OPEN ELARA'S GRIMOIRE</a>
+</section>
+</main>
+<footer>
+<p>Echoes of the Last Vanguard</p>
+<p>Created and Designed by Matt</p>
+<p><a href="../index.html">Return to Homepage</a></p>
+</footer>
 </body>
 </html>
