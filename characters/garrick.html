@@ -1,214 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" href="../images/characters/favicon.png.png">
-  <title>Garrick | Echoes of the Last Vanguard</title>
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: #100d09;
-      color: #f2eee8;
-      font-family: Arial, sans-serif;
-      line-height: 1.7;
-    }
-
-    header {
-      padding: 22px 8%;
-      background: #1c1711;
-      border-bottom: 1px solid #80603b;
-    }
-
-    header a {
-      color: #e8c59a;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    main {
-      width: min(1000px, 90%);
-      margin: 55px auto;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 45px 20px;
-      background: linear-gradient(rgba(9,9,13,.20),rgba(9,9,13,.30)),url('../images/garrick-profile-background.png.png') center/cover no-repeat;
-      border: 1px solid #80603b;
-      border-radius: 16px;
-    }
-
-    .portrait {
-      width: 190px;
-      height: 230px;
-      margin: 0 auto 22px;
-      border: 2px solid #d4a66d;
-      border-radius: 12px;
-      background: #21180f;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #e8c59a;
-      padding: 20px;
-      text-align: center;
-    }
-
-    h1 {
-      color: #edc99a;
-      font-size: 48px;
-      margin: 5px 0;
-    }
-
-    .subtitle {
-      color: #d0aa7b;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-    }
-.stats {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 28px;
-  margin-top: 25px;
-}
-
-.stat {
-  color: #aaa;
-  font-size: 12px;
-  text-align: center;
-}
-
-.stat strong {
-  display: block;
-  color: #e8c59a;
-  font-size: 18px;
-}
-    section {
-      margin-top: 30px;
-      padding: 25px;
-      background: #19150f;
-      border: 1px solid #4b3925;
-      border-radius: 12px;
-    }
-
-    h2 { color: #e8c59a; margin-top: 0; }
-    ul { padding-left: 22px; }
-
-    .quote {
-      color: #dfbd91;
-      font-style: italic;
-      font-size: 19px;
-      text-align: center;
-    }
-
-    footer {
-      text-align: center;
-      padding: 30px;
-      color: #9b8d7b;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="../images/characters/favicon.png.png">
+<title>Garrick | Echoes of the Last Vanguard</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#09090d;color:#eee;font-family:Arial,sans-serif;line-height:1.7;min-height:100vh}
+header{text-align:center;padding:30px 15px;background:#111117;border-bottom:1px solid #80603b}
+header a{color:#e3a1b0;text-decoration:none;font-size:13px}
+header h1{color:#e9c2ca;letter-spacing:4px;font-size:clamp(22px,5vw,36px);margin:18px 0 5px}
+header p{color:#a77a84;letter-spacing:3px;font-size:11px}
+.container{max-width:1100px;margin:auto;padding:35px 20px}
+.hero{text-align:center;min-height:560px;padding:55px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(rgba(9,9,13,.12),rgba(9,9,13,.28)),url('../images/garrick-profile-background.png.png') center/cover no-repeat;border:1px solid #80603b;border-radius:12px}
+.portrait{width:190px;height:230px;margin:0 auto 22px;border:2px solid #80603b;border-radius:95px 95px 20px 20px;object-fit:cover;box-shadow:0 12px 35px #0008}
+.hero h1{font-size:40px;color:#f0c5ce}
+.subtitle{color:#d17b91;letter-spacing:4px;font-size:13px}
+.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:28px;margin-top:25px}
+.stat{color:#aaa;font-size:12px;min-width:90px}
+.stat strong{display:block;color:#e7b1bd;font-size:18px}
+.grimoire-link{display:inline-block;margin-top:38px;padding:14px 25px;border:1px solid #80603b;border-radius:4px;background:linear-gradient(135deg,#28121cdd,#111117ee);color:#f0c5ce;text-decoration:none;letter-spacing:2px;font-size:12px;transition:background .2s,transform .2s}
+.grimoire-link:hover{background:#512337;transform:translateY(-2px)}
+footer{text-align:center;padding:30px;border-top:1px solid #39212c;color:#888;font-size:13px}
+footer a{color:#d99baa;text-decoration:none}
+@media(max-width:700px){.hero{min-height:520px;padding:40px 16px}.stats{gap:20px}.hero h1{font-size:34px}}
+</style>
 </head>
 <body>
-
-  <header>
-    <a href="../index.html">← BACK TO THE OFFICIAL WEBSITE</a>
-  </header>
-
-  <main>
-    <div class="hero">
-      <img class="portrait" src="../images/characters/garrick.png.png.png.png" alt="Garrick - The Veteran" style="object-fit:cover; padding:0;">
-      <h1>Garrick</h1>
-      <div class="subtitle">Veteran · Vanguard</div>
-      <div class="stats">   <div class="stat"><strong>45</strong>AGE</div>   <div class="stat"><strong>188 cm</strong>HEIGHT</div>   <div class="stat"><strong>98 kg</strong>WEIGHT</div>   <div class="stat"><strong>Ashen Magic</strong>MAGIC TYPE</div> </div>
-    </div>
-
-    <section>
-      <h2>Character Overview</h2>
-      <p>
-        Garrick is a seasoned Vanguard veteran who has survived battles
-        and horrors that would have broken most soldiers. Battle-scarred
-        and experienced, he has learned to trust preparation over promises.
-      </p>
-      <p>
-        He is not easily impressed, but his experience makes him one of
-        the team's most valuable members. Beneath his intimidating
-        presence is someone who understands the cost of survival.
-      </p>
-    </section>
-
-    <section>
-      <h2>Personality</h2>
-      <p>
-        Quiet, intimidating and practical, Garrick rarely wastes words.
-        His dry humour often appears at the worst possible moments.
-      </p>
-      <p>
-        He watches over younger soldiers without making a show of it.
-        He has seen enough loss to know that surviving a mission is
-        sometimes more important than winning it.
-      </p>
-    </section>
-
-    <section>
-      <h2>Magic: Ashen Magic</h2>
-      <p>
-        Ashen Magic controls ash, heat, combustion and the remnants of
-        destroyed matter. Garrick uses it to obscure battlefields,
-        create devastating attacks and turn the remains of destruction
-        into weapons.
-      </p>
-      <p><strong>Grimoire:</strong> The Book of the Last Ember</p>
-
-      <h3>Known Abilities</h3>
-      <ul>
-        <li><strong>Ash Veil:</strong> Fills an area with ash to conceal movement.</li>
-        <li><strong>Ember Fang:</strong> Forms a concentrated attack of burning energy.</li>
-        <li><strong>Cinder Rain:</strong> Rains burning fragments over an area.</li>
-        <li><strong>Ashes of War:</strong> A powerful advanced technique that unleashes destructive Ashen energy.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>The Cost of Ashen Magic</h2>
-      <p>
-        Garrick's magic consumes oxygen and places enormous strain on
-        his body. Prolonged use can leave him struggling to breathe
-        and unable to continue fighting.
-      </p>
-    </section>
-
-    <section>
-      <h2>The Burning Settlement</h2>
-      <p>
-        Garrick survived the destruction of his hometown. He remembers
-        the burning buildings, the smoke-filled streets and the people
-        trapped inside.
-      </p>
-      <p>
-        He studied Ashen Magic to turn the destruction that took
-        everything from him into something he could control.
-      </p>
-      <p>
-        Garrick recognises the creature responsible for the destruction.
-        What troubles him more is the knowledge that the creature
-        was not acting alone.
-      </p>
-    </section>
-
-    <section>
-      <p class="quote">
-        "I've seen what happens when people think they're ready for the dark.
-        Stay close, keep your eyes open, and don't get careless."
-      </p>
-    </section>
-  </main>
-
-  <footer>
-    Echoes of the Last Vanguard · Official Character Archive
-  </footer>
-
+<header>
+<a href="../index.html">← BACK TO THE SERIES</a>
+<h1>ECHOES OF THE LAST VANGUARD</h1>
+<p>CHARACTER ARCHIVES</p>
+</header>
+<main class="container">
+<section class="hero">
+<img class="portrait" src="../images/characters/garrick.png.png.png.png" alt="Garrick - The Veteran">
+<h1>Garrick</h1>
+<div class="subtitle">Veteran · Vanguard</div>
+<div class="stats">   <div class="stat"><strong>45</strong>AGE</div>   <div class="stat"><strong>188 cm</strong>HEIGHT</div>   <div class="stat"><strong>98 kg</strong>WEIGHT</div>   <div class="stat"><strong>Ashen Magic</strong>MAGIC TYPE</div>
+<a class="grimoire-link" href="../grimoires/garrick.html">OPEN GARRICK'S GRIMOIRE</a>
+</section>
+</main>
+<footer>
+<p>Echoes of the Last Vanguard</p>
+<p>Created and Designed by Matt</p>
+<p><a href="../index.html">Return to Homepage</a></p>
+</footer>
 </body>
 </html>
