@@ -88,6 +88,24 @@ header a:hover{color:var(--gold)}
  transform:rotate(45deg);
 }
 
+.cover-portrait{
+ position:absolute;
+ z-index:1;
+ left:50%;
+ bottom:0;
+ transform:translateX(-50%);
+ height:100%;
+ max-width:58%;
+ width:auto;
+ object-fit:contain;
+ object-position:center bottom;
+ opacity:.58;
+ mix-blend-mode:screen;
+ filter:sepia(.28) saturate(1.25) drop-shadow(0 0 28px rgba(210,83,35,.38));
+ -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.9) 0%,rgba(0,0,0,.82) 72%,transparent 100%);
+ mask-image:linear-gradient(to bottom,rgba(0,0,0,.9) 0%,rgba(0,0,0,.82) 72%,transparent 100%);
+}
+
 .cover-content{
  position:relative;
  z-index:2;
@@ -318,6 +336,7 @@ footer a{
 </header>
 
 <section class="cover">
+ <img class="cover-portrait" src="../images/characters/garrick.png.png.png.png" alt="" aria-hidden="true">
  <div class="cover-content">
   <div class="cover-symbol">🔥</div>
   <div class="cover-kicker">THE WRITTEN ARTS • GRIMOIRE NO. 006</div>
