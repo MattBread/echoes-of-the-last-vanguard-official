@@ -32,8 +32,29 @@ nav {
     justify-content: space-between;
     align-items: center;
     padding: 18px 7%;
-    background: rgba(8,8,12,.96);
-    border-bottom: 1px solid #55202c;
+    background: linear-gradient(110deg,rgba(24,14,37,.97),rgba(37,19,45,.96),rgba(18,13,30,.97));
+    border-bottom: 1px solid #9b405e;
+    box-shadow: 0 3px 18px rgba(176,55,98,.28), inset 0 -1px 10px rgba(156,67,132,.16);
+    backdrop-filter: blur(12px);
+}
+nav::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    pointer-events: none;
+    background: linear-gradient(90deg,transparent,#9c4e9c,#e57c91,#8c6cdb,transparent);
+    background-size: 200% 100%;
+    animation: nav-energy 9s ease-in-out infinite alternate;
+}
+@keyframes nav-energy {
+    from { background-position: 0% 50%; opacity: .45; }
+    to { background-position: 100% 50%; opacity: .9; }
+}
+@media (prefers-reduced-motion: reduce) {
+    nav::after { animation: none; }
 }
 
 .logo {
