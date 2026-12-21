@@ -433,6 +433,51 @@ footer {
         padding: 60px 0;
     }
 }
+
+/* Ambient motion behind the universe selection */
+#universes {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #0b0a12;
+}
+#universes::before {
+    content: "";
+    position: absolute;
+    inset: -15%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 20% 45%, rgba(115, 45, 112, .25), transparent 42%),
+        radial-gradient(ellipse at 80% 55%, rgba(65, 54, 135, .24), transparent 42%),
+        radial-gradient(ellipse at 50% 100%, rgba(130, 43, 65, .16), transparent 45%);
+    animation: universe-drift 16s ease-in-out infinite alternate;
+}
+#universes::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(1.5px 1.5px at 12% 24%, #d9a7e3, transparent),
+        radial-gradient(1px 1px at 65% 35%, #c5b8ff, transparent),
+        radial-gradient(1.5px 1.5px at 85% 75%, #f0a1b7, transparent);
+    background-size: 180px 150px, 240px 190px, 310px 210px;
+    opacity: .35;
+    animation: universe-glimmer 8s ease-in-out infinite alternate;
+}
+@keyframes universe-drift {
+    from { transform: translate(-2%, -1%) scale(1); }
+    to { transform: translate(3%, 2%) scale(1.08); }
+}
+@keyframes universe-glimmer {
+    from { opacity: .18; background-position: 0 0, 0 0, 0 0; }
+    to { opacity: .5; background-position: 12px -24px, -8px -16px, 10px -20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #universes::before, #universes::after { animation: none; }
+}
 </style>
 </head>
 
