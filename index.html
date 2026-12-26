@@ -576,6 +576,28 @@ footer {
 #universes .universe-card .universe-status {
     border-color: #ffffff;
 }
+
+/* Temporarily disabled Chronicles navigation item */
+nav .nav-disabled {
+    font-weight: 700;
+    color: #e8dce1;
+    margin-left: 22px;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: default;
+    opacity: .55;
+}
+nav .nav-disabled::before {
+    content: "⟡";
+    color: #9b8be0;
+    font-size: 15px;
+    line-height: 1;
+}
+@media (max-width: 900px) {
+    nav .nav-disabled { margin-left: 0; }
+}
 </style>
 </head>
 
@@ -587,7 +609,7 @@ footer {
         <a href="#universes">UNIVERSES</a>
         <a href="#characters">CHARACTERS</a>
         <a href="grimoires.html">LIBRARY</a>
-        <a href="vanguard-chronicles.html">THE VANGUARD CHRONICLES</a>
+        <span class="nav-disabled" aria-disabled="true">THE VANGUARD CHRONICLES</span>
     </div>
 </nav>
 
