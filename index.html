@@ -228,6 +228,19 @@ section {
     margin-top: 12px;
 }
 
+#story {
+    position: relative;
+    isolation: isolate;
+    background-image: linear-gradient(rgba(5, 5, 12, 0.62), rgba(5, 5, 12, 0.72)), url("images/homepage-story-background.png.png");
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+#story > .container {
+    position: relative;
+    z-index: 1;
+}
+
 .story {
     max-width: 850px;
     margin: auto;
